@@ -33,6 +33,14 @@ window.initStretchCat = function () {
     { node: document.querySelector('#pupil-left'), x: 299.78, y: 123.29, rx: 17.66, ry: 13.25 },
     { node: document.querySelector('#pupil-right'), x: 363.82, y: 121.09, rx: 14.35, ry: 12.14 }
   ];
+  // Retarget from each pupil's current position for a subtle trailing gaze.
+  function setEyeMotion() {
+    eyes.forEach(eye => {
+      eye.node.style.transition = reduced.matches ? 'none' : 'transform 150ms cubic-bezier(0.23, 1, 0.32, 1)';
+    });
+  }
+  setEyeMotion();
+  listen(reduced, 'change', setEyeMotion);
   let gaze = null, gazeFrame = 0;
   function updateEyes() {
     const matrix = head.getScreenCTM();
