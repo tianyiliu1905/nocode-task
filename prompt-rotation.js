@@ -23,11 +23,14 @@ window.initPromptRotation = function () {
     tag.textContent = 'tab';
     tag.setAttribute('aria-label', '使用提示词：' + examples[index][0]);
   }
-  function sync() { overlay.hidden = !!input.value || document.activeElement === input; }
+  function sync() {
+    overlay.hidden = !!input.value;
+    form.classList.toggle('show-prompt-caret', !input.value && document.activeElement === input);
+  }
   // Slide Up timing from catpaw-desktop-ui/motion-lab/lab.js.
   const stagger = (i, gap, spread) => spread * (-Math.expm1(-i * gap / spread));
   async function advance() {
-    if (disposed || busy || reduced.matches || document.hidden || overlay.hidden || overlay.matches(':hover') || overlay.contains(document.activeElement)) return;
+    if (disposed || busy || reduced.matches || document.hidden || document.activeElement === input || overlay.hidden || overlay.matches(':hover') || overlay.contains(document.activeElement)) return;
     busy = true;
     const outgoing = row.cloneNode(true);
     outgoing.inert = true; outgoing.setAttribute('aria-hidden', 'true');
@@ -61,5 +64,5 @@ window.initPromptRotation = function () {
   ['input', 'focus', 'blur'].forEach(type => input.addEventListener(type, sync, { signal }));
   render(); sync();
   const timer = setInterval(advance, 3600);
-  window.destroyPromptRotation = () => { disposed = true; clearInterval(timer); animations.forEach(a=>a.cancel()); controller.abort(); overlay.remove(); };
+  window.destroyPromptRotation = () => { disposed = true; clearInterval(timer); animations.forEach(a=>a.cancel()); controller.abort(); overlay.remove(); form.classList.remove('show-prompt-caret'); };
 };

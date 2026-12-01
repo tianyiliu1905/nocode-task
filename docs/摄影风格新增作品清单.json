@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-24",
+  "generator": "built-in imagegen",
+  "direction": "冷白、中性灰，花卉/食物可彩色，每张均包含绿色",
+  "assets": [
+    {
+      "key": "web-photo-florist",
+      "title": "花间花艺官网",
+      "type": "Website",
+      "prompt": "Use case: ui-mockup. One flat edge-to-edge original desktop florist website header screenshot, landscape 16:10. Photorealistic editorial photography is dominant: sculptural bouquet of blue hydrangeas, lavender delphiniums, white anthuriums and a few vivid pink flowers, prominent rich green leaves and stems, in a clear glass vase on a cool pale gray surface. Real petals, droplets, natural imperfections, soft north-facing daylight, neutral-to-cool white balance, no golden or amber cast. Minimal cool-white Chinese navigation, elegant large Chinese title 「把花，放进日常」, small brand 「花间」, mint-green #18EBC2 small button 「探索花艺」. Fresh colorful but cool overall, green unmistakable. Refined website hero, photo around 75%, beautifully controlled typography and generous negative space. No computer, browser frame, device, outer stage, perspective, collage, watermark or 3D illustration.",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-8377e42a-1d2d-46c7-9cd9-f0cd03b84ec5.png",
+      "target": "assets/covers/web-photo-florist.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "c7f3f7cd651882908888ded9fa9801123a7aca8b842f6ffe66f0704bdcc72f8f"
+    },
+    {
+      "key": "web-photo-freshfood",
+      "title": "青禾鲜食官网",
+      "type": "Website",
+      "prompt": "Use case: ui-mockup. One flat edge-to-edge original desktop fresh-food restaurant website hero screenshot, landscape 16:10. Photorealistic top-down food editorial photography: a white ceramic plate with beautifully arranged fresh green leaves, cucumber ribbons, asparagus, purple cabbage, radish, a few red cherry tomatoes and green herb dressing; real appetizing texture and restrained natural styling on cool white stone, soft cool-neutral daylight. Green should be the dominant food color, other vivid colors allowed, no warm brown wooden table or amber filter. Clean Chinese navigation, brand 「青禾鲜食」, bold large heading 「新鲜，是每天的好心情」, mint green #18EBC2 button 「查看时令菜单」. Full professional website first screen, photograph ~70%, polished editorial layout, cool white and deep forest green type. No device/browser mockup, no external stage, no watermark, no illustrations or collage.",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-33232784-2d34-45b7-a1ef-d6b864023624.png",
+      "target": "assets/covers/web-photo-freshfood.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "938260591d441bd0ac2dc642450fd1e5abde895f637a9d0061da63da82b9ffc0"
+    },
+    {
+      "key": "web-photo-botanical",
+      "title": "森屿植物园官网",
+      "type": "Website",
+      "prompt": "Use case: ui-mockup. One flat edge-to-edge sophisticated botanical garden website header screenshot, landscape 16:10. Full-bleed photorealistic photograph of a contemporary glass conservatory filled with lush ferns, broad green leaves and a few blue/pink orchids, an elegant damp stone path, cloudy daylight through glass, real plant textures and natural atmospheric depth. Cold green, slate-blue glass and cool gray architecture, no yellow or warm orange color cast. Minimal Chinese navigation and clean elegant typography, heading 「走进一片，会呼吸的绿」, brand 「森屿植物园」, small vivid mint green #18EBC2 booking button 「预约参观」. Photo led, original refined commercial website with generous space, not an illustrated poster. No laptop/device/browser outer frame, no watermark, no external stage.",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-f96faf8a-42bb-4f82-8deb-5b4e4fc2bb17.png",
+      "target": "assets/covers/web-photo-botanical.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "f5bdf3b1a8b0505694fe6ea88ef375121a6a34943cdc3f86b1e1789256cd0243"
+    },
+    {
+      "key": "slides-photo-floral",
+      "title": "花卉生活节提案",
+      "type": "PPT",
+      "prompt": "Use case: productivity-visual. One beautiful original 16:9 presentation cover slide, photographic editorial art direction. A striking close-up photorealistic arrangement of blue delphiniums, pale lilac irises, vivid pink peonies, a white flower and visible deep green leaves, real petal details, cool daylight against a cold white background. Large refined dark forest-green Chinese heading 「让生活，自然盛放」, smaller subtitle 「花卉生活节 · 视觉提案」, small mint #18EBC2 line or date. Photo occupies about 60%, sophisticated asymmetric typography, green clearly visible in leaves and type, other bright colors allowed but no warm yellow/amber overall tone. Exact readable simplified Chinese. Content only, full bleed slide; NO browser, device, paper frame, outside shadow/stage, watermark, collage or 3D render.",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-63aef7ad-bd34-4571-9b44-e830cdf14eb4.png",
+      "target": "assets/covers/file-slides-photo-floral.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "6ee654cda067e2475f5ad0c3759ad0b7a4f6b235dccd1646dbf6d1b6ab0bea02"
+    },
+    {
+      "key": "slides-photo-food",
+      "title": "时令鲜食菜单方案",
+      "type": "PPT",
+      "prompt": "Use case: productivity-visual. One original 16:9 photographic presentation title slide. Photorealistic beautifully composed seasonal fresh-food photography on the right two thirds: green asparagus, peas, cucumber, herbs, a fresh salad in white ceramic, purple cabbage and small red radishes on cool white marble. Appetizing real textures, diffused neutral-cool studio daylight, rich fresh greens as dominant color, no warm wooden board, orange grade or yellow lighting. Left cool-white typography area with large precise dark green Chinese title 「把新鲜，带上餐桌」 and smaller subtitle 「时令鲜食菜单方案」, small mint #18EBC2 label 「2026」. Clean striking editorial PPT design, generous space. Only the slide content edge-to-edge, no device, browser, paper border, outer stage, watermark or collage.",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-3f186b72-8fff-4667-a7db-01797e2f7bf9.png",
+      "target": "assets/covers/file-slides-photo-food.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "7cc4be0b7a256bde92a1f07ae31e819ff66b2b350f69722389eec066852b468a"
+    },
+    {
+      "key": "slides-photo-greenlife",
+      "title": "绿色生活品牌策略",
+      "type": "PPT",
+      "prompt": "Use case: productivity-visual. One original 16:9 presentation cover with realistic architectural lifestyle photography. Photorealistic contemporary cool-white interior with broad green monstera leaves, trailing vines and a few pink and blue flowers in minimal vases beside a large window, cloudy soft daylight, cool stone and blue-gray glass; real living plants and natural materials with fine textures, no people, no warm wood, no amber lighting. Refined dark navy editorial Chinese type overlay in generous negative space: large heading 「让绿色，成为日常」, smaller subtitle 「绿色生活品牌策略」, mint green #18EBC2 thin line. Greens are prominent, a touch of colorful flowers permitted while overall color temperature stays cool. Full bleed slide content, no browser/device/paper frame/outer stage, no watermark, no 3D or illustration.",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-32aa9fd0-9652-4390-96b8-218103ea30d5.png",
+      "target": "assets/covers/file-slides-photo-greenlife.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "29bb173447bb18ce599ac1d48af498f0e09a2d89deb328fcb6afce208d470819"
+    }
+  ]
+}

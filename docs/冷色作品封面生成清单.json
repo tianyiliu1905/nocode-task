@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-23",
+  "palette": "冷白、冰灰、蓝灰、深海军蓝；NoCode 薄荷绿 #18EBC2 强调",
+  "generator": "built-in imagegen",
+  "assets": [
+    {
+      "key": "file-slides-strategy",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-f3a8b28f-d4f9-4a1a-83f3-2f2e13940825.png",
+      "target": "assets/covers/file-slides-strategy.png",
+      "prompt": "横向16:9的单张PPT封面，纯排版，冷白底，深蓝黑巨大的中文标题「让复杂，变简单」，小号副标题「产品体验升级方案」，底部小字「设计团队 · 2026」。用NoCode薄荷绿 #18EBC2 的极简横线、大编号01或矩形强调建立版式。极简高级编辑设计，宽裕留白，无照片，无玻璃圆环，无3D形体。",
+      "width": 1672,
+      "height": 941,
+      "sha256": "bac97c814f4700445ce36b3dfdab807681a929c398e5dab16b411e9255c2e7e0"
+    },
+    {
+      "key": "file-slides-review",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-72a5f28e-c5c4-47ef-b38a-f00dd165bc25.png",
+      "target": "assets/covers/file-slides-review.png",
+      "prompt": "横向16:9的单张PPT封面，真实摄影风格photorealistic冷光森林与湖泊的航拍照片占右侧约60%，真实树木纹理、深青绿湖面和薄雾；左侧深海军蓝排版区，冷白大字「从洞察到改变」，小字「季度设计复盘」，薄荷绿 #18EBC2 的极细线和小编号强调。高级干净的中文演示文稿，留白充分，摄影与文字自然融合，不要3D插画。",
+      "width": 1672,
+      "height": 941,
+      "sha256": "4f73af435cb3148528205769ffe6aa01367dcb09808579609a8e57ac6129a26e"
+    },
+    {
+      "key": "file-sheet-budget",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-28576ddc-756e-4c3e-af29-84a8bb00576b.png",
+      "target": "assets/covers/file-sheet-budget.png",
+      "prompt": "横向16:9的简洁电子表格内容截图，冷白底，标题「项目预算」，表格只有4列6行：表头「项目」「预算」「实际」「差额」；行「用户研究」「交互设计」「视觉设计」「开发支持」「合计」，合理数字。表头淡薄荷绿、细冷灰网格、NoCode薄荷绿 #18EBC2 选中单元格边框。极简清楚、大量留白，无工具栏、侧栏、照片或图表。",
+      "width": 1672,
+      "height": 941,
+      "sha256": "28af728061c598b92b236b8d6b0a5937b0c6ecd359f2611c17afecf6fa443f7d"
+    },
+    {
+      "key": "file-sheet-progress",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-efa9b083-430d-42e7-8616-248bbcaa08a8.png",
+      "target": "assets/covers/file-sheet-progress.png",
+      "prompt": "横向16:9的简洁电子表格内容截图，冷白底，标题「设计进度」，表格4列5行：表头「任务」「负责人」「进度」「状态」；行「需求梳理」「交互方案」「视觉设计」「验收上线」，短中文姓名、简短状态。进度条使用NoCode薄荷绿 #18EBC2 和浅冰蓝，细冷灰网格，极简清楚，留白充分，无工具栏、侧栏、照片或图表。",
+      "width": 1672,
+      "height": 941,
+      "sha256": "7c86423e24fd62ee3427281f7cb47432a00ccc0b9f0a9d21030263418b522d1e"
+    },
+    {
+      "key": "file-doc-research",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-c372bf25-17bb-4310-b126-3b2da9b0db71.png",
+      "target": "assets/covers/file-doc-research.png",
+      "prompt": "竖向A4比例，专业中文研究文档单页，冷白纸底、深灰排版，顶部小号薄荷绿 #18EBC2 分类字「用户研究」，大标题「用户访谈摘要」，日期「2026年11月」，细线，下方两个小节「我们听到了什么」「下一步行动」，准确短句「操作路径需要更清晰」「关键状态需要及时反馈」「简化高频任务入口」「统一结果反馈」。引用块浅薄荷绿底「让每一次操作，都有确定的回应。」清楚精致排版，大留白，不要照片插图。",
+      "width": 1055,
+      "height": 1491,
+      "sha256": "42475f75806515de6e1de76e04ae8f1e0dfd19e45d0a00e39c8fa808133f4770"
+    },
+    {
+      "key": "file-doc-brief",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-8ecc6fbb-22b4-44cd-83fb-9744368dfeb2.png",
+      "target": "assets/covers/file-doc-brief.png",
+      "prompt": "竖向A4比例，专业中文设计简报单页，冷白纸底，深海军蓝大标题「设计需求说明」，副标题「协作工作台改版」。三个简洁区块编号01 02 03，标题「目标」「范围」「交付」，各一句「提升团队协作效率」「首页与项目管理」「交互方案与视觉规范」。少量NoCode薄荷绿 #18EBC2 编号与极细线，浅冷灰分隔。极简高级排版，大留白，不要照片插图。",
+      "width": 1055,
+      "height": 1491,
+      "sha256": "f7ea31dedbf86f8255240ebe5114539067b1055ac770e16a7dbc3ba00cb4dcee"
+    },
+    {
+      "key": "analytics",
+      "title": "经营数据看板",
+      "prompt": "冷白、蓝灰与薄荷绿经营数据界面",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-88ffce87-8a22-4444-8c46-63b36828acc8.png",
+      "target": "assets/covers/web-cn-analytics.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "fb4433928b4d3ca81f51ade9f571567ab940fee52151a6955961d74d87acc6c8"
+    },
+    {
+      "key": "operations",
+      "title": "云资源运维台",
+      "prompt": "深蓝灰与冷白的云资源控制台，薄荷绿状态点，服务器资源用量卡、容量趋势和简洁实例表。真实企业后台，清晰中文标题，克制的信息密度。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-9aca32a6-17e7-40c1-9b9b-c58523ddc0d6.png",
+      "target": "assets/covers/web-cn-operations.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "2b69b1fe754a2c87cb65e51e943e5f00ea5ab9a365142e43ef8708c033e68f24"
+    },
+    {
+      "key": "studio",
+      "title": "设计工作室官网",
+      "prompt": "纯排版驱动的设计工作室网站首页，巨大的中文黑色标题「把想法，做成作品」，冷白背景，NoCode薄荷绿大色块和精致细线网格，小号导航「项目 关于 联系」。无照片，无3D装饰。强烈编辑排版、大留白。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-7e510785-58f4-403c-af9b-212e8e8fd141.png",
+      "target": "assets/covers/web-cn-studio.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "ad9de936d03cc60e4a1683e170c83787e7b5bbc35e7b6ecc5929b2dc75b96c42"
+    },
+    {
+      "key": "platform",
+      "title": "智能工作流平台",
+      "prompt": "排版驱动的AI工作流产品网站首屏，浅冰蓝背景，醒目大标题「让协作，自然发生」，薄荷绿主按钮，右侧简洁工作流节点关系图。精致科技产品设计，不用玻璃球和紫色渐变。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-3af0db86-8675-4481-b4b3-80234da05f46.png",
+      "target": "assets/covers/web-cn-platform.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "5e6c01811a79a5bf7958544e3c4b4e43cf64a643f9b459696fffed8b26f5715c"
+    },
+    {
+      "key": "crm",
+      "title": "客户关系管理",
+      "prompt": "浅冷灰和白色的中文CRM后台首页，薄荷绿色强调，少量客户数据指标和干净客户列表，顶部标题「客户关系管理」，简洁左侧导航、细线、合理留白。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-5f91e998-9d9b-4ffe-a204-93ef0db32274.png",
+      "target": "assets/covers/web-cn-crm.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "6e0e16b8a3679d50336753cbd60fbcc99b3d77a16d157716194886cfe376346f"
+    },
+    {
+      "key": "finance",
+      "title": "财务结算中心",
+      "prompt": "深海军蓝底的精致财务结算后台，冷白文字、薄荷绿图表与小型数据强调，标题「财务结算中心」，一个结算趋势线图和规整账单列表。不出现暖色。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-2200f3a7-87d0-41e5-8875-8d7fc60e8d26.png",
+      "target": "assets/covers/web-cn-finance.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "1180e235c19179f6d3d804a19dbbe98cc75d7fdb3c7142f10f540a7908204e9b"
+    },
+    {
+      "key": "hr",
+      "title": "人才招聘工作台",
+      "prompt": "冷白与浅薄荷绿的中文招聘管理界面，标题「人才招聘工作台」，职位统计、候选人流程栏、简洁候选人列表，留白充分，薄荷绿色为唯一鲜明强调色。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-d2848bfe-7f9d-4327-8cc4-d3113e682aba.png",
+      "target": "assets/covers/web-cn-hr.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "62242bb6bf2fc9ca26063d239207267bdede7903416a1e764274e99c16e137fe"
+    },
+    {
+      "key": "logistics",
+      "title": "供应链调度台",
+      "prompt": "冷白与石板蓝的中文物流调度管理首页，标题「供应链调度台」，左侧简洁导航，中间简化物流路线地图、右侧运单状态列表，薄荷绿路线与按钮，规整专业。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-6b7f390d-62fa-4779-bb9b-b42a3b755230.png",
+      "target": "assets/covers/web-cn-logistics.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "6b33332818c8ec4b7b96dbdd2ec7628c9335e69a92af51f01767da24424fc5ba"
+    },
+    {
+      "key": "support",
+      "title": "客户服务中心",
+      "prompt": "冷灰蓝与白色的中文客服工作台，标题「客户服务中心」，小型工单统计，整洁的服务工单列表与一块客户消息预览，少量薄荷绿强调，大留白。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-79de6b44-1acf-44fd-886b-ab1bffbd841a.png",
+      "target": "assets/covers/web-cn-support.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "768cbcb7148fbd2286164c38d381326ef1616842abe9a90708b5045860d94ac5"
+    },
+    {
+      "key": "commerce",
+      "title": "零售经营后台",
+      "prompt": "精致冷白的零售经营数据后台，标题「零售经营后台」，薄荷绿折线图，少量核心经营指标和简洁商品销售列表；没有彩色杂乱卡片，专业真实。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-ca916e23-4430-4c9d-9876-927db92b39ff.png",
+      "target": "assets/covers/web-cn-commerce.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "aa67a660002d8c4db525deb107a85fe7615994d3b021dbb6dacb7c17d73660f4"
+    },
+    {
+      "key": "security",
+      "title": "安全监测中心",
+      "prompt": "深冷蓝黑色安全监测后台，标题「安全监测中心」，NoCode薄荷绿状态线和简洁区域拓扑、事件列表，极少量冰蓝色次要标记，信息清楚不拥挤。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-fd0fefdc-8c49-4366-8d02-1dc304ce06e7.png",
+      "target": "assets/covers/web-cn-security.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "f86401607707d0a6906a7ee7dd85465afb91be07029eb723a44c850e63442022"
+    },
+    {
+      "key": "research",
+      "title": "用户研究资料库",
+      "prompt": "冷白与浅灰中文研究资料知识库网站，标题「用户研究资料库」，排版优先，侧边目录，少量研究卡片和整齐标签。薄荷绿选中项与极少量重点文字，简洁专业。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-6f2fe879-3ed8-4569-bf33-b7289ef62d0e.png",
+      "target": "assets/covers/web-cn-research.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "c58990be435592e8941b1290c81ca6fd292a62dc0415afcaabdd227e82c81fed"
+    },
+    {
+      "key": "energy",
+      "title": "能源管理平台",
+      "prompt": "冷白背景的能源管理平台网站首屏，标题「看见能源的每一份价值」，一幅真实摄影风格的海边风电场航拍作为大幅网站header背景或主视觉，蓝灰海水、阴天冷光、真实风机与自然纹理。薄荷绿导航强调和按钮。是完整专业网站首屏而非纯照片。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-8dbec4ff-a9d8-425c-a7d9-35d64bb896e4.png",
+      "target": "assets/covers/web-cn-energy.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "9618b09d5422e43830b6ec37e599fd6fd2d7f6d1654a72193ba33adac60cce88"
+    },
+    {
+      "key": "architecture",
+      "title": "建筑事务所官网",
+      "prompt": "真实摄影主导的建筑事务所网站首页，宽幅现代建筑庭院摄影，混凝土、玻璃、绿植，阴天冷光，灰蓝和冷白。大标题「让空间，回应生活」，精致中文导航，NoCode薄荷绿小型预约按钮。摄影占画面约70%，高级克制网站header，无暖棕滤镜。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-158baa7f-d3d9-44f7-ac26-82157e5e82f5.png",
+      "target": "assets/covers/web-cn-architecture.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "27c6ffbda54e2e0471e4c262c72cf1fa48cb52ea59b2c3c40ff22f9735723f70"
+    },
+    {
+      "key": "audio",
+      "title": "声学产品官网",
+      "prompt": "真实摄影主导的高端声学产品网站header，真实质感的银灰色耳机放在冷灰石材上，柔和冷色自然光和精细金属纹理，大幅产品摄影占60%，中文标题「听见，更纯粹」，冷白排版区，薄荷绿购买按钮。避免3D渲染感。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-787ed8ce-ffe9-41b1-86db-49785a3b77ec.png",
+      "target": "assets/covers/web-cn-audio.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "b2c1b41c4f2c5592b3f5128c235b00a8742be6c177d9741612958716fd667826"
+    },
+    {
+      "key": "travel",
+      "title": "精品酒店预订",
+      "prompt": "真实摄影主导的精品酒店预订网站header，冷光下海边现代酒店、蓝绿色海水与白色建筑，真实镜头细节、自然光。中文标题「去海边，慢下来」，精致导航与简洁预订栏，NoCode薄荷绿按钮，画面清爽冷色，不用暖黄和米棕。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-f8a3c01b-4531-4a08-83c8-4dd118174d4e.png",
+      "target": "assets/covers/web-cn-travel.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "bc7e1b6e0dde76c76f7e1d315f9d7102a51998f08b8f87172f205cd87d70f335"
+    },
+    {
+      "key": "developer",
+      "title": "开发者平台",
+      "prompt": "纯排版驱动的开发者平台网站首屏，深海军蓝背景，巨大的精致中文标题「从想法，到下一次突破」，冷白和NoCode薄荷绿文字，少量干净代码片段与水平细线、顶部极简导航。没有照片，不做发光赛博风。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-3700ce4e-0d30-4f59-9d0a-a0b0dc7b928c.png",
+      "target": "assets/covers/web-cn-developer.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "d673339bcfcc98a587cfb1c1c65aa78f06134e60ba25134b263b5358225d57ca"
+    },
+    {
+      "key": "events",
+      "title": "设计峰会官网",
+      "prompt": "纯排版驱动的设计峰会网站header，冰白底、黑色超大中文标题「设计，让改变发生」，细小文字「设计峰会 2026」，不对称精美编辑网格，NoCode薄荷绿矩形色块，清晰日期和报名按钮。无照片和3D球，真实可用的网站首屏。",
+      "source": "/Users/alix/.codex/generated_images/01a2080c-44c3-7203-a1d8-644110328dbd/exec-c98b8d3b-76a8-4164-8697-ad2c187a1a8a.png",
+      "target": "assets/covers/web-cn-events.png",
+      "width": 1586,
+      "height": 992,
+      "sha256": "2ef16ed7bb27302ea5a138049833394fcfac054747173b6fd97ed3f5012955ef"
+    }
+  ]
+}

@@ -1,0 +1,2372 @@
+{
+  "source": "https://generativeicons.com/",
+  "style": "outline",
+  "weight": 2,
+  "license": "MIT",
+  "legacyNames": {
+    "folder": "folder",
+    "add": "add-remove",
+    "add-square": "add-remove",
+    "arrow-right-up": "arrow-up-right",
+    "arrow-up": "arrow-up",
+    "attachment": "attach-file",
+    "book-2": "book",
+    "check": "check",
+    "clock": "clock",
+    "close": "close",
+    "components": "component-instance",
+    "copy": "copy",
+    "copy-plus": "copy",
+    "cube": "cube",
+    "delete-2": "trash",
+    "down": "chevron-down",
+    "group": "team-directory",
+    "layout-grid": "app-grid",
+    "left": "chevron-left",
+    "link": "link",
+    "lock": "lock",
+    "message-square-plus": "message",
+    "more-1": "more-options",
+    "new-folder": "new-folder",
+    "plus": "add-remove",
+    "refresh-1": "refresh",
+    "right": "chevron-right",
+    "search": "search",
+    "share-forward": "share",
+    "sidebar-left-close": "sidebar-toggle",
+    "sparkles": "sparkle",
+    "star": "star"
+  },
+  "icons": {
+    "search": {
+      "schemaVersion": 1,
+      "id": "search",
+      "name": "search",
+      "label": "Search",
+      "intent": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+      "category": "Essentials",
+      "categoryId": "essentials",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "search",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.5,
+          "rest": 33,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "search-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.68,
+          "rest": 44,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "magnifying glass",
+        "magnifier",
+        "find",
+        "look up",
+        "lookup",
+        "query",
+        "seek",
+        "explore",
+        "search bar",
+        "search box"
+      ],
+      "source": {
+        "set": "02-search",
+        "manifest": "02/assets/set.json",
+        "sha256": "a283e6ecc3aa517d2c25bce12cdb941394f9dfb1eff609a75df085a946abbb5e"
+      },
+      "asset": {
+        "path": "assets/search.lottie",
+        "sha256": "5968c027417622ace6b61b924c99e4baf0aeda45620537d8ecc0d77f7ca6a712",
+        "bytes": 4844
+      }
+    },
+    "star": {
+      "schemaVersion": 1,
+      "id": "star",
+      "name": "star",
+      "label": "Star",
+      "intent": "The star is awarded and shines. Light: it gathers in, pops out with a rebound, and as it comes down from the pop five sparks flash out between its points and fade as they fly. Strong: a deeper gather with a counter-twist, then the star pops harder with a twist the other way, swings back through two decaying beats, and the sparks fly further.",
+      "category": "Essentials",
+      "categoryId": "essentials",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "star",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.42,
+          "rest": 28,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "star-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.56,
+          "rest": 37,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "favorite",
+        "favourite",
+        "starred",
+        "add to favorites",
+        "mark favorite",
+        "featured",
+        "top pick",
+        "best"
+      ],
+      "source": {
+        "set": "03-essentials",
+        "manifest": "03/assets/set.json",
+        "sha256": "b4dff72020a86bff53aeb0bfa7c91caf4b03aea50a546fa3e83e02915d80f7a1"
+      },
+      "asset": {
+        "path": "assets/star.lottie",
+        "sha256": "255ec310beeca0e614768ccf66c10a2462353cfe6921db0d852465263b23ac73",
+        "bytes": 10103
+      }
+    },
+    "check": {
+      "schemaVersion": 1,
+      "id": "check",
+      "name": "check",
+      "label": "Check",
+      "intent": "An explicit completion transition; the result remains until Reset is selected.",
+      "category": "Essentials",
+      "categoryId": "essentials",
+      "family": "generative-icons",
+      "stateful": true,
+      "previewReset": false,
+      "startState": "pending",
+      "endState": "complete",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "pending",
+          "endState": "complete",
+          "name": "check",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.36,
+          "rest": 24,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "complete",
+            "endState": "pending",
+            "name": "check-reset",
+            "motionId": "light",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.28,
+            "rest": 20
+          }
+        },
+        {
+          "direction": "forward",
+          "startState": "pending",
+          "endState": "complete",
+          "name": "check-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.3,
+          "rest": 21,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "complete",
+            "endState": "pending",
+            "name": "check-reset-strong",
+            "motionId": "strong",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.34,
+            "rest": 23
+          }
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "checkmark",
+        "check mark",
+        "tick",
+        "done",
+        "complete",
+        "completed",
+        "success",
+        "confirm",
+        "ok",
+        "okay",
+        "correct",
+        "accept",
+        "yes"
+      ],
+      "source": {
+        "set": "03-essentials",
+        "manifest": "03/assets/set.json",
+        "sha256": "b4dff72020a86bff53aeb0bfa7c91caf4b03aea50a546fa3e83e02915d80f7a1"
+      },
+      "asset": {
+        "path": "assets/check.lottie",
+        "sha256": "13b228228577fa755c8dab277da88cce1afa8a42c812c7b05a4dfa48eaed57f0",
+        "bytes": 21957
+      }
+    },
+    "lock": {
+      "schemaVersion": 1,
+      "id": "lock",
+      "name": "lock",
+      "label": "Lock",
+      "intent": "A connected padlock closes and retains its state; Unlock is an explicit reverse.",
+      "category": "Essentials",
+      "categoryId": "essentials",
+      "family": "generative-icons",
+      "stateful": true,
+      "previewReset": false,
+      "startState": "open",
+      "endState": "locked",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "open",
+          "endState": "locked",
+          "name": "lock",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.42,
+          "rest": 27,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "locked",
+            "endState": "open",
+            "name": "lock-unlock",
+            "motionId": "light",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.4,
+            "rest": 27
+          }
+        },
+        {
+          "direction": "forward",
+          "startState": "open",
+          "endState": "locked",
+          "name": "lock-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.46,
+          "rest": 30,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "locked",
+            "endState": "open",
+            "name": "lock-unlock-strong",
+            "motionId": "strong",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.42,
+            "rest": 28
+          }
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "padlock",
+        "locked",
+        "unlock",
+        "unlocked",
+        "secure",
+        "security",
+        "protected",
+        "private",
+        "restricted",
+        "lock screen"
+      ],
+      "source": {
+        "set": "03-essentials",
+        "manifest": "03/assets/set.json",
+        "sha256": "b4dff72020a86bff53aeb0bfa7c91caf4b03aea50a546fa3e83e02915d80f7a1"
+      },
+      "asset": {
+        "path": "assets/lock.lottie",
+        "sha256": "815b9642ce2e8d5d94718c1bf5a83b298d5fb549caef188dfb1201500c014432",
+        "bytes": 33044
+      }
+    },
+    "folder": {
+      "schemaVersion": 1,
+      "id": "folder",
+      "name": "folder",
+      "label": "Folder",
+      "intent": "A complete front panel springs open from its bottom hinge; one sheet pops up behind it, then everything closes in one motion.",
+      "category": "Essentials",
+      "categoryId": "essentials",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "folder",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.52,
+          "rest": 34
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "folder-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.68,
+          "rest": 44
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "directory",
+        "file folder",
+        "files",
+        "file manager",
+        "finder",
+        "explorer",
+        "organize",
+        "organise",
+        "collection",
+        "project files"
+      ],
+      "source": {
+        "set": "03-essentials",
+        "manifest": "03/assets/set.json",
+        "sha256": "b4dff72020a86bff53aeb0bfa7c91caf4b03aea50a546fa3e83e02915d80f7a1"
+      },
+      "asset": {
+        "path": "assets/folder.lottie",
+        "sha256": "aa554c9ac8761dbaaf8d58e938ff84fd9a086ff2ceb59d9ac323947a92cc469e",
+        "bytes": 9874
+      }
+    },
+    "app-grid": {
+      "schemaVersion": 1,
+      "id": "app-grid",
+      "name": "app-grid",
+      "label": "Apps",
+      "intent": "The app launcher opens. Light: the centre dot of the three-by-three grid pops, and the pop ripples out to the four edge dots and then to the four corner dots, each a beat later, before all settle. Strong: the whole grid first gathers in toward its centre, then bursts back out past its place as the pop ripples outward, and settles in two beats.",
+      "category": "Essentials",
+      "categoryId": "essentials",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "app-grid",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.52,
+          "rest": 34,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "app-grid-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.66,
+          "rest": 43,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "app launcher",
+        "launcher",
+        "app drawer",
+        "all apps",
+        "applications",
+        "waffle menu",
+        "nine dots",
+        "dot grid",
+        "apps menu",
+        "more apps"
+      ],
+      "source": {
+        "set": "03-essentials",
+        "manifest": "03/assets/set.json",
+        "sha256": "b4dff72020a86bff53aeb0bfa7c91caf4b03aea50a546fa3e83e02915d80f7a1"
+      },
+      "asset": {
+        "path": "assets/app-grid.lottie",
+        "sha256": "1211c8f7ba602fa68fcfac8b3c972c3c07181995f1aa972029ac6f21093059bd",
+        "bytes": 10374
+      }
+    },
+    "cube": {
+      "schemaVersion": 1,
+      "id": "cube",
+      "name": "cube",
+      "label": "Cube",
+      "intent": "The cube turns to show its depth, for a 3D object or model. Light: it turns a quarter of the way to its right, its front edge sweeping across as the left face widens and the right face narrows, then swings back square with a hit and a small rebound. Strong: it hops and turns further, swings back as it lands with a hit, then turns again a little less and settles.",
+      "category": "Essentials",
+      "categoryId": "essentials",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "cube",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.44,
+          "rest": 29,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "cube-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.67,
+          "rest": 43,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "3d",
+        "3d object",
+        "3d model",
+        "3d view",
+        "three dimensional",
+        "block",
+        "depth",
+        "isometric",
+        "dimensions"
+      ],
+      "source": {
+        "set": "03-essentials",
+        "manifest": "03/assets/set.json",
+        "sha256": "b4dff72020a86bff53aeb0bfa7c91caf4b03aea50a546fa3e83e02915d80f7a1"
+      },
+      "asset": {
+        "path": "assets/cube.lottie",
+        "sha256": "a78e1d878e680b0639f8519784afffb64db6016ea7c44f04575841442e5df206",
+        "bytes": 4996
+      }
+    },
+    "copy": {
+      "schemaVersion": 1,
+      "id": "copy",
+      "name": "copy",
+      "label": "Copy",
+      "intent": "A copy is made. Light: the front sheet presses into its source, then slides out diagonally to its new place, overshoots and settles there; a check draws on inside the sheet as it leaves and fades once it has settled. Strong: a deeper press, a longer slide that settles in two beats, and the check snaps on. The source never moves. The preview reset fades it back to the prepared pose.",
+      "category": "Actions",
+      "categoryId": "actions",
+      "family": "generative-icons",
+      "stateful": true,
+      "previewReset": true,
+      "startState": "prepared",
+      "endState": "result",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "prepared",
+          "endState": "result",
+          "name": "copy",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.46,
+          "rest": 30,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "result",
+            "endState": "prepared",
+            "name": "copy-reset",
+            "motionId": "light",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.28,
+            "rest": 20,
+            "continuous": false
+          }
+        },
+        {
+          "direction": "forward",
+          "startState": "prepared",
+          "endState": "result",
+          "name": "copy-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.6,
+          "rest": 39,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "result",
+            "endState": "prepared",
+            "name": "copy-reset-strong",
+            "motionId": "strong",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.3,
+            "rest": 21,
+            "continuous": false
+          }
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "duplicate",
+        "clone",
+        "copy to clipboard",
+        "make a copy",
+        "replicate",
+        "ctrl c",
+        "cmd c",
+        "copy text",
+        "copy link"
+      ],
+      "source": {
+        "set": "04-actions",
+        "manifest": "04/assets/set.json",
+        "sha256": "df009401b01c499cc4fe8db3827d5f7b08117821d1de7f6c19ea78fc6388fc67"
+      },
+      "asset": {
+        "path": "assets/copy.lottie",
+        "sha256": "da1b7f282a7f21d6368575a23554f1cc2b52a58d609fe03b7c042632f9814dcf",
+        "bytes": 6073
+      }
+    },
+    "trash": {
+      "schemaVersion": 1,
+      "id": "trash",
+      "name": "trash",
+      "label": "Trash",
+      "intent": "Something is thrown away. Light: the lid flips open on its right-hand hinge, a crumpled scrap drops from under the raised edge into the bin and vanishes inside, and the lid drops shut with a hit and one chatter while the whole bin dips on contact. Strong: the lid flips wider and holds longer, two scraps drop in one after the other, and the lid slams with two chatters and a deeper dip.",
+      "category": "Actions",
+      "categoryId": "actions",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "trash",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.5,
+          "rest": 33,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "trash-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.64,
+          "rest": 41,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "delete",
+        "remove",
+        "discard",
+        "bin",
+        "garbage",
+        "rubbish",
+        "wastebasket",
+        "trash can",
+        "recycle bin",
+        "dustbin",
+        "throw away",
+        "move to trash",
+        "waste",
+        "garbage can"
+      ],
+      "source": {
+        "set": "04-actions",
+        "manifest": "04/assets/set.json",
+        "sha256": "df009401b01c499cc4fe8db3827d5f7b08117821d1de7f6c19ea78fc6388fc67"
+      },
+      "asset": {
+        "path": "assets/trash.lottie",
+        "sha256": "770f8156f518427a06138dd98397a24506cda120d58564e917d81f86b9d7e9fc",
+        "bytes": 4249
+      }
+    },
+    "refresh": {
+      "schemaVersion": 1,
+      "id": "refresh",
+      "name": "refresh",
+      "label": "Refresh",
+      "intent": "Two arrow assemblies turn clockwise once and settle.",
+      "category": "Actions",
+      "categoryId": "actions",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "refresh",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.62,
+          "rest": 40
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "refresh-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.8,
+          "rest": 51
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "reload",
+        "reload page",
+        "pull to refresh",
+        "update",
+        "try again",
+        "renew",
+        "regenerate",
+        "f5",
+        "refetch"
+      ],
+      "source": {
+        "set": "04-actions",
+        "manifest": "04/assets/set.json",
+        "sha256": "df009401b01c499cc4fe8db3827d5f7b08117821d1de7f6c19ea78fc6388fc67"
+      },
+      "asset": {
+        "path": "assets/refresh.lottie",
+        "sha256": "d0c28984fda0449e34b36618d44a709939744337daed6a38a3e6fcec9b439f9c",
+        "bytes": 60226
+      }
+    },
+    "clock": {
+      "schemaVersion": 1,
+      "id": "clock",
+      "name": "clock",
+      "label": "Clock",
+      "intent": "A quarter of an hour passes. Light: the minute hand sweeps from 12 to 3 in one fast move, lands with a hit, recoils and settles; the hour hand is geared to it at a true 12:1 and creeps on 7.5 degrees. Strong: the minute hand jumps in three 5-minute ticks, each a hit with a recoil, the last the hardest with a second, smaller recoil. The hands never pass the new time, the case never moves, and the new time holds.",
+      "category": "Interface",
+      "categoryId": "interface",
+      "family": "generative-icons",
+      "stateful": true,
+      "previewReset": true,
+      "startState": "prepared",
+      "endState": "result",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "prepared",
+          "endState": "result",
+          "name": "clock",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.4,
+          "rest": 27,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "result",
+            "endState": "prepared",
+            "name": "clock-reset",
+            "motionId": "light",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.28,
+            "rest": 20,
+            "continuous": false
+          }
+        },
+        {
+          "direction": "forward",
+          "startState": "prepared",
+          "endState": "result",
+          "name": "clock-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.78,
+          "rest": 50,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "result",
+            "endState": "prepared",
+            "name": "clock-reset-strong",
+            "motionId": "strong",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.3,
+            "rest": 21,
+            "continuous": false
+          }
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "time",
+        "watch",
+        "wall clock",
+        "analog clock",
+        "hours",
+        "minutes",
+        "time of day",
+        "current time",
+        "pending",
+        "opening hours"
+      ],
+      "source": {
+        "set": "05-interface",
+        "manifest": "05/assets/set.json",
+        "sha256": "4cc943ead3a560f23c397296621c8fa14c5efcec4ffbae8364a567689be640c3"
+      },
+      "asset": {
+        "path": "assets/clock.lottie",
+        "sha256": "969a18590f42a569f4aa7888bb7178074f8f2bef85fd5ec1c4e31cc8cfd34564",
+        "bytes": 5276
+      }
+    },
+    "message": {
+      "schemaVersion": 1,
+      "id": "message",
+      "name": "message",
+      "label": "Message",
+      "intent": "A bouncing typing cadence passes through three dots, one reply at a time, then all three return to rest.",
+      "category": "Interface",
+      "categoryId": "interface",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "message",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.36,
+          "rest": 24
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "message-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.5,
+          "rest": 33
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "chat",
+        "chat bubble",
+        "speech bubble",
+        "typing",
+        "typing indicator",
+        "sms",
+        "text message",
+        "dm",
+        "direct message",
+        "instant message",
+        "talk",
+        "conversation"
+      ],
+      "source": {
+        "set": "05-interface",
+        "manifest": "05/assets/set.json",
+        "sha256": "4cc943ead3a560f23c397296621c8fa14c5efcec4ffbae8364a567689be640c3"
+      },
+      "asset": {
+        "path": "assets/message.lottie",
+        "sha256": "a1763a1c2f1a9598d6150e446a0f4de4ba6a994c6fdb8f9e8776990067e9d47e",
+        "bytes": 10048
+      }
+    },
+    "link": {
+      "schemaVersion": 1,
+      "id": "link",
+      "name": "link",
+      "label": "Link",
+      "intent": "The link connects. Light: the two loops draw apart along the chain until they barely hold, then snap back into each other with a hit; click marks flash out from both sides of the join and the loops rebound a touch and settle. Strong: they draw apart further, snap together harder, knock a second time with a smaller bounce, and the click marks flash out twice. The loops are rigid; they only slide along their shared axis.",
+      "category": "Interface",
+      "categoryId": "interface",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "link",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.4,
+          "rest": 27,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "link-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.58,
+          "rest": 38,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "chain",
+        "chain link",
+        "hyperlink",
+        "url",
+        "web address",
+        "copy link",
+        "insert link",
+        "permalink",
+        "href",
+        "connect"
+      ],
+      "source": {
+        "set": "05-interface",
+        "manifest": "05/assets/set.json",
+        "sha256": "4cc943ead3a560f23c397296621c8fa14c5efcec4ffbae8364a567689be640c3"
+      },
+      "asset": {
+        "path": "assets/link.lottie",
+        "sha256": "fc3aa2c89de9fa14239801a52b941d9715f24369db420b6080a591fcaf5ea9b0",
+        "bytes": 5042
+      }
+    },
+    "book": {
+      "schemaVersion": 1,
+      "id": "book",
+      "name": "book",
+      "label": "Book",
+      "intent": "One complete leaf bows across a fixed spine, exposes the next page, and settles on the left.",
+      "category": "Tools",
+      "categoryId": "tools",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "book",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.52,
+          "rest": 34
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "book-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.42,
+          "rest": 28
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "read",
+        "reading",
+        "open book",
+        "novel",
+        "ebook",
+        "textbook",
+        "manual",
+        "guide",
+        "handbook",
+        "story",
+        "literature",
+        "study",
+        "chapter"
+      ],
+      "source": {
+        "set": "06-tools",
+        "manifest": "06/assets/set.json",
+        "sha256": "b64a6b43d1c0fd6990868a61bfb46a181837e3e3a197c88dc4bcdfb745d82bfa"
+      },
+      "asset": {
+        "path": "assets/book.lottie",
+        "sha256": "6bad2966d11e52769640981ccde96809d6e5b13c1f2abb23fe702c411be04904",
+        "bytes": 6818
+      }
+    },
+    "arrow-up": {
+      "schemaVersion": 1,
+      "id": "arrow-up",
+      "name": "arrow-up",
+      "label": "Arrow up",
+      "intent": "The arrow goes up. Light: it launches up along its shaft, accelerating, and fades before the edge; a fresh arrow slides in from behind, lands just past its rest pose and settles. Strong: it winds back first, launches farther with a speed trail that retracts behind it, and the fresh arrow lands with a bigger overshoot and settles in two beats. Shaft and head are one part so they fade as one.",
+      "category": "Arrows",
+      "categoryId": "arrows",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "arrow-up",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.43,
+          "rest": 29,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "arrow-up-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.58,
+          "rest": 38,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "upward",
+        "north",
+        "increase",
+        "rise",
+        "raise",
+        "move up",
+        "go up",
+        "ascend",
+        "higher"
+      ],
+      "source": {
+        "set": "20-arrows",
+        "manifest": "20/assets/set.json",
+        "sha256": "77f16784cea92b8f23a544618e9e399dee5a5ce8ec8d91a8ad47369065094c5f"
+      },
+      "asset": {
+        "path": "assets/arrow-up.lottie",
+        "sha256": "19f04b03df0088fc402b39b214aeecd55690fa83d4371fc98f88b8eb729985cd",
+        "bytes": 3273
+      }
+    },
+    "arrow-up-right": {
+      "schemaVersion": 1,
+      "id": "arrow-up-right",
+      "name": "arrow-up-right",
+      "label": "Arrow up right",
+      "intent": "The arrow goes up right. Light: it launches up right along its shaft, accelerating, and fades before the edge; a fresh arrow slides in from behind, lands just past its rest pose and settles. Strong: it winds back first, launches farther with a speed trail that retracts behind it, and the fresh arrow lands with a bigger overshoot and settles in two beats. Shaft and head are one part so they fade as one.",
+      "category": "Arrows",
+      "categoryId": "arrows",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "arrow-up-right",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.43,
+          "rest": 29,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "arrow-up-right-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.58,
+          "rest": 38,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "northeast",
+        "north east",
+        "diagonal",
+        "diagonal arrow",
+        "up and right",
+        "upper right",
+        "top right",
+        "outgoing",
+        "launch"
+      ],
+      "source": {
+        "set": "20-arrows",
+        "manifest": "20/assets/set.json",
+        "sha256": "77f16784cea92b8f23a544618e9e399dee5a5ce8ec8d91a8ad47369065094c5f"
+      },
+      "asset": {
+        "path": "assets/arrow-up-right.lottie",
+        "sha256": "897770dbaaa6e8b11ff1de1c5a755748ed512a6e734e6b1272d9e02f575a9862",
+        "bytes": 3554
+      }
+    },
+    "chevron-right": {
+      "schemaVersion": 1,
+      "id": "chevron-right",
+      "name": "chevron-right",
+      "label": "Chevron right",
+      "intent": "The chevron moves on, right. Light: it slides right through its point, accelerating, and fades before the edge; a fresh chevron slides in from behind, lands just past its rest pose and settles. Strong: it winds back first, launches farther with a fainter echo chasing it, and the fresh chevron lands with a bigger overshoot and settles in two beats.",
+      "category": "Arrows",
+      "categoryId": "arrows",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "chevron-right",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.46499999999999997,
+          "rest": 31,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "chevron-right-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.615,
+          "rest": 40,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "caret right",
+        "angle right",
+        "next",
+        "forward",
+        "disclosure",
+        "greater than",
+        "see more",
+        "drill in",
+        "proceed"
+      ],
+      "source": {
+        "set": "20-arrows",
+        "manifest": "20/assets/set.json",
+        "sha256": "77f16784cea92b8f23a544618e9e399dee5a5ce8ec8d91a8ad47369065094c5f"
+      },
+      "asset": {
+        "path": "assets/chevron-right.lottie",
+        "sha256": "5b6414ab3d55be8a3801a14ff695b1709a7e82e6d060c1341d8250e2e656d48a",
+        "bytes": 2935
+      }
+    },
+    "chevron-left": {
+      "schemaVersion": 1,
+      "id": "chevron-left",
+      "name": "chevron-left",
+      "label": "Chevron left",
+      "intent": "The chevron moves on, left. Light: it slides left through its point, accelerating, and fades before the edge; a fresh chevron slides in from behind, lands just past its rest pose and settles. Strong: it winds back first, launches farther with a fainter echo chasing it, and the fresh chevron lands with a bigger overshoot and settles in two beats.",
+      "category": "Arrows",
+      "categoryId": "arrows",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "chevron-left",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.46499999999999997,
+          "rest": 31,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "chevron-left-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.615,
+          "rest": 40,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "caret left",
+        "angle left",
+        "back",
+        "previous",
+        "prev",
+        "less than",
+        "go back",
+        "angle bracket"
+      ],
+      "source": {
+        "set": "20-arrows",
+        "manifest": "20/assets/set.json",
+        "sha256": "77f16784cea92b8f23a544618e9e399dee5a5ce8ec8d91a8ad47369065094c5f"
+      },
+      "asset": {
+        "path": "assets/chevron-left.lottie",
+        "sha256": "488531b124fb3a90962eb00a39524eed504d2b88006f0b379a75eaaa5a35f728",
+        "bytes": 2939
+      }
+    },
+    "chevron-down": {
+      "schemaVersion": 1,
+      "id": "chevron-down",
+      "name": "chevron-down",
+      "label": "Chevron down",
+      "intent": "The chevron moves on, down. Light: it slides down through its point, accelerating, and fades before the edge; a fresh chevron slides in from behind, lands just past its rest pose and settles. Strong: it winds back first, launches farther with a fainter echo chasing it, and the fresh chevron lands with a bigger overshoot and settles in two beats.",
+      "category": "Arrows",
+      "categoryId": "arrows",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "chevron-down",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.46499999999999997,
+          "rest": 31,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "chevron-down-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.615,
+          "rest": 40,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "caret down",
+        "angle down",
+        "expand",
+        "show more",
+        "dropdown",
+        "drop down",
+        "accordion",
+        "unfold"
+      ],
+      "source": {
+        "set": "20-arrows",
+        "manifest": "20/assets/set.json",
+        "sha256": "77f16784cea92b8f23a544618e9e399dee5a5ce8ec8d91a8ad47369065094c5f"
+      },
+      "asset": {
+        "path": "assets/chevron-down.lottie",
+        "sha256": "6f1148709a0cc182e693cb5bdfb235f3b8cacf6989073ce0348b8ff7746c7556",
+        "bytes": 2941
+      }
+    },
+    "team-directory": {
+      "schemaVersion": 1,
+      "id": "team-directory",
+      "name": "team-directory",
+      "label": "Team directory",
+      "intent": "Flipping through the team directory to the next member. Light: the front member card flips up into the file about its top edge and the next card drops down in its place, landing with a small rebound. Strong: two cards flip over in quick succession, the second landing with a settle. The card behind never moves.",
+      "category": "Teamwork",
+      "categoryId": "teamwork",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "team-directory",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.36,
+          "rest": 24,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "team-directory-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.61,
+          "rest": 39,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "staff directory",
+        "employee directory",
+        "people directory",
+        "company directory",
+        "member list",
+        "members",
+        "team members",
+        "employee list",
+        "rolodex",
+        "card file",
+        "find people"
+      ],
+      "source": {
+        "set": "22-teamwork",
+        "manifest": "22/assets/set.json",
+        "sha256": "b34d8f10049bea57af369bfad31f6ac8fcdd1f6061b81ca84e4bb0f591bc49c0"
+      },
+      "asset": {
+        "path": "assets/team-directory.lottie",
+        "sha256": "1e353ab3ab8f34abe0457006b9f6bb4fc66357ee5f0e44c48cfb5732e55375ac",
+        "bytes": 5076
+      }
+    },
+    "attach-file": {
+      "schemaVersion": 1,
+      "id": "attach-file",
+      "name": "attach-file",
+      "label": "Attach file",
+      "intent": "The clip bites onto the sheet. Light: the clip drops in through the sheet's open top and drives into it; the sheet takes the knock, squashing down from the top as the clip rides it, then springs back and the clip settles seated, where it stays. Strong: the clip lifts first, drives in harder, and the sheet squashes deeper and settles in two beats. The preview reset fades it back to the prepared clip.",
+      "category": "Files & transfers",
+      "categoryId": "file-transfer",
+      "family": "generative-icons",
+      "stateful": true,
+      "previewReset": true,
+      "startState": "prepared",
+      "endState": "result",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "prepared",
+          "endState": "result",
+          "name": "attach-file",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.37,
+          "rest": 25,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "result",
+            "endState": "prepared",
+            "name": "attach-file-reset",
+            "motionId": "light",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.28,
+            "rest": 20,
+            "continuous": false
+          }
+        },
+        {
+          "direction": "forward",
+          "startState": "prepared",
+          "endState": "result",
+          "name": "attach-file-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.56,
+          "rest": 37,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "result",
+            "endState": "prepared",
+            "name": "attach-file-reset-strong",
+            "motionId": "strong",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.3,
+            "rest": 21,
+            "continuous": false
+          }
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "paperclip",
+        "paper clip",
+        "attachment",
+        "attachments",
+        "add attachment",
+        "attach document",
+        "enclosure"
+      ],
+      "source": {
+        "set": "24-file-transfer",
+        "manifest": "24/assets/set.json",
+        "sha256": "889239affb1080e1d9b234a305249c09047339af2905bfe83b68d3235d5542ef"
+      },
+      "asset": {
+        "path": "assets/attach-file.lottie",
+        "sha256": "4fb435694a68dbc2b5641c0bac0f896e21e3f92840084bb6b71c640565509c54",
+        "bytes": 5854
+      }
+    },
+    "add-remove": {
+      "schemaVersion": 1,
+      "id": "add-remove",
+      "name": "add-remove",
+      "label": "Add / remove",
+      "intent": "The vertical bar folds down onto the horizontal bar: plus becomes minus and holds; reverse stands it back up.",
+      "category": "Everyday controls",
+      "categoryId": "everyday-controls",
+      "family": "generative-icons",
+      "stateful": true,
+      "previewReset": false,
+      "startState": "add",
+      "endState": "remove",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "add",
+          "endState": "remove",
+          "name": "add-remove",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.5,
+          "rest": 33,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "remove",
+            "endState": "add",
+            "name": "add-remove-reverse",
+            "motionId": "light",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.5,
+            "rest": 33,
+            "continuous": false
+          }
+        },
+        {
+          "direction": "forward",
+          "startState": "add",
+          "endState": "remove",
+          "name": "add-remove-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.52,
+          "rest": 34,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "remove",
+            "endState": "add",
+            "name": "add-remove-reverse-strong",
+            "motionId": "strong",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.52,
+            "rest": 34,
+            "continuous": false
+          }
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "plus",
+        "minus",
+        "plus minus",
+        "plus-minus",
+        "increase decrease",
+        "increment",
+        "decrement",
+        "stepper",
+        "quantity",
+        "more less",
+        "include exclude"
+      ],
+      "source": {
+        "set": "25-everyday-controls",
+        "manifest": "25/assets/set.json",
+        "sha256": "65922c04d696dad110d0c8768e8244d5db8db588c699ede44ad2a9f230375d38"
+      },
+      "asset": {
+        "path": "assets/add-remove.lottie",
+        "sha256": "41178a8ae58bfba39ebe0cb6a2a6c873ae766f26447cba34632d7e66d8e10a12",
+        "bytes": 5952
+      }
+    },
+    "close": {
+      "schemaVersion": 1,
+      "id": "close",
+      "name": "close",
+      "label": "Close",
+      "intent": "The X strikes itself out. Light: both strokes vanish, the first slashes back on from top-left, the second follows 80 ms later from top-right, and the finished X pops once and settles. Strong: the X slashes on while turning into place, lands with a hit and pops harder with a rebound.",
+      "category": "Everyday controls",
+      "categoryId": "everyday-controls",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "close",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.47,
+          "rest": 31,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "close-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.6,
+          "rest": 39,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "x",
+        "x mark",
+        "cross",
+        "dismiss",
+        "cancel",
+        "exit",
+        "quit",
+        "close window",
+        "close tab",
+        "close dialog",
+        "shut"
+      ],
+      "source": {
+        "set": "25-everyday-controls",
+        "manifest": "25/assets/set.json",
+        "sha256": "65922c04d696dad110d0c8768e8244d5db8db588c699ede44ad2a9f230375d38"
+      },
+      "asset": {
+        "path": "assets/close.lottie",
+        "sha256": "7b02618df7fe382efeab75bfcace415f5d1d3c780b38202993c310aae47880a2",
+        "bytes": 3024
+      }
+    },
+    "more-options": {
+      "schemaVersion": 1,
+      "id": "more-options",
+      "name": "more-options",
+      "label": "More options",
+      "intent": "Tapping the button opens the overflow menu. Light: the centre dot is pressed down with a hit, and 70 ms later the outer dots are pushed apart, then spring back in and land with a hit and a small rebound while the centre dot rises back. Strong: a deeper press, the outer dots pushed farther apart, the centre dot rebounding above the row, and the outer dots landing with two decaying rebounds. The dots only translate: the filled-ellipsis contract fixes each dot's diameter to the outline weight in every key, so nothing scales, morphs or is added.",
+      "category": "Everyday controls",
+      "categoryId": "everyday-controls",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "more-options",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.39,
+          "rest": 26,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "more-options-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.56,
+          "rest": 37,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "kebab",
+        "kebab menu",
+        "meatballs",
+        "meatball menu",
+        "ellipsis",
+        "three dots",
+        "overflow menu",
+        "overflow",
+        "more actions",
+        "context menu",
+        "options menu",
+        "dots menu",
+        "actions menu"
+      ],
+      "source": {
+        "set": "25-everyday-controls",
+        "manifest": "25/assets/set.json",
+        "sha256": "65922c04d696dad110d0c8768e8244d5db8db588c699ede44ad2a9f230375d38"
+      },
+      "asset": {
+        "path": "assets/more-options.lottie",
+        "sha256": "438442452964d87a8513872950452f6f10de7fe480eda3232a5d4270efac8165",
+        "bytes": 3550
+      }
+    },
+    "share": {
+      "schemaVersion": 1,
+      "id": "share",
+      "name": "share",
+      "label": "Share",
+      "intent": "The hand-off travels from the source to both branches. Light: the hub draws its connectors in as it gathers, then sends: the top connector draws out to its node and the bottom one follows, and each node pops as the connector reaches it. Strong: a deeper gather, a harder send, and each node is knocked out along its connector as it pops bigger, then swings back to rest. The rest pose is the v1 drawing.",
+      "category": "Everyday controls",
+      "categoryId": "everyday-controls",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "share",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.5,
+          "rest": 33,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "share-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.5900000000000001,
+          "rest": 38,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "sharing",
+        "share with",
+        "share to",
+        "send to",
+        "share via",
+        "social share",
+        "share post",
+        "connected nodes",
+        "android share"
+      ],
+      "source": {
+        "set": "25-everyday-controls",
+        "manifest": "25/assets/set.json",
+        "sha256": "65922c04d696dad110d0c8768e8244d5db8db588c699ede44ad2a9f230375d38"
+      },
+      "asset": {
+        "path": "assets/share.lottie",
+        "sha256": "d4ade85a861839332f0da7ce0baad6d2c9f26a4111b4ad6e8cd4266a649c881c",
+        "bytes": 4885
+      }
+    },
+    "sidebar-toggle": {
+      "schemaVersion": 1,
+      "id": "sidebar-toggle",
+      "name": "sidebar-toggle",
+      "label": "Sidebar toggle",
+      "intent": "The sidebar collapses to a rail. Light: the divider leans open a touch, then drives left, the sidebar's tint narrowing with it, and hits the rail with a small rebound; a beat later the chevron flips over to point back out and nudges that way. Strong: a bigger lean, a harder drive that hits the rail and rebounds twice, and the chevron flips and kicks out farther before it settles. The frame never moves. The reverse reopens the panel.",
+      "category": "Everyday controls",
+      "categoryId": "everyday-controls",
+      "family": "generative-icons",
+      "stateful": true,
+      "previewReset": false,
+      "startState": "open",
+      "endState": "closed",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "open",
+          "endState": "closed",
+          "name": "sidebar-toggle",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.45,
+          "rest": 30,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "closed",
+            "endState": "open",
+            "name": "sidebar-toggle-reverse",
+            "motionId": "light",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.45,
+            "rest": 30,
+            "continuous": false
+          }
+        },
+        {
+          "direction": "forward",
+          "startState": "open",
+          "endState": "closed",
+          "name": "sidebar-toggle-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.56,
+          "rest": 37,
+          "continuous": false,
+          "reverse": {
+            "direction": "reverse",
+            "startState": "closed",
+            "endState": "open",
+            "name": "sidebar-toggle-reverse-strong",
+            "motionId": "strong",
+            "fps": 60,
+            "frames": 144,
+            "active": 0.56,
+            "rest": 37,
+            "continuous": false
+          }
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "collapse sidebar",
+        "expand sidebar",
+        "hide sidebar",
+        "show sidebar",
+        "side panel",
+        "toggle panel",
+        "side menu",
+        "drawer",
+        "nav drawer",
+        "navigation rail",
+        "left panel",
+        "sidenav",
+        "side bar"
+      ],
+      "source": {
+        "set": "25-everyday-controls",
+        "manifest": "25/assets/set.json",
+        "sha256": "65922c04d696dad110d0c8768e8244d5db8db588c699ede44ad2a9f230375d38"
+      },
+      "asset": {
+        "path": "assets/sidebar-toggle.lottie",
+        "sha256": "9860b2744b9eaad6fdf6129240c8f95ed2b9d72f591557947c125a02f2255316",
+        "bytes": 6037
+      }
+    },
+    "new-folder": {
+      "schemaVersion": 1,
+      "id": "new-folder",
+      "name": "new-folder",
+      "label": "New folder",
+      "intent": "Light: the plus on the folder front pops 15% and settles. Strong: it presses down, pops to 125% with a hit and the folder thumps half a unit before settling.",
+      "category": "Files & folders",
+      "categoryId": "files-folders",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "new-folder",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.45,
+          "rest": 30,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "new-folder-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.5,
+          "rest": 33,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "create folder",
+        "add folder",
+        "new directory",
+        "make directory",
+        "create directory",
+        "add directory",
+        "mkdir",
+        "folder plus"
+      ],
+      "source": {
+        "set": "46-files-folders",
+        "manifest": "46/assets/set.json",
+        "sha256": "9c70d2fd4eb8d4a9d9c3551607ffc9631c401a3ea7700848f2f6c3ff47a8cfd4"
+      },
+      "asset": {
+        "path": "assets/new-folder.lottie",
+        "sha256": "4772ce7e42c986499a80136d17b28d1a236a782e792c16457813bc4d81479ed9",
+        "bytes": 13515
+      }
+    },
+    "sparkle": {
+      "schemaVersion": 1,
+      "id": "sparkle",
+      "name": "sparkle",
+      "label": "Sparkle",
+      "intent": "Light: the large sparkle twinkles (scale 0.86, 10° turn) while the small one dims. Strong: it shrinks to 0.6, bursts to 1.12 with a 40° twist and settles; the small sparkle blinks out and pops back.",
+      "category": "Onboarding & tips",
+      "categoryId": "onboarding-tips",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "sparkle",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.6,
+          "rest": 39,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "sparkle-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.64,
+          "rest": 41,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "sparkles",
+        "magic",
+        "shine",
+        "shiny",
+        "glitter",
+        "twinkle",
+        "glimmer",
+        "ai",
+        "ai magic",
+        "enhance"
+      ],
+      "source": {
+        "set": "49-onboarding-tips",
+        "manifest": "49/assets/set.json",
+        "sha256": "ffa7dbf9f2e75fbc7b34f7ff76ee062cd68ca7c167d07518c59e7998778a8e22"
+      },
+      "asset": {
+        "path": "assets/sparkle.lottie",
+        "sha256": "e735b47c4bf665453a2855a6b16d513bed15f4056f89d1dde24aeab9eb5b6c6f",
+        "bytes": 12864
+      }
+    },
+    "component-instance": {
+      "schemaVersion": 1,
+      "id": "component-instance",
+      "name": "component-instance",
+      "label": "Component instance",
+      "intent": "An edit to the main component reaches its instance. Light: the main component is pressed in and pops back bigger; the connector pulls back into it and shoots out to the instance, and the instance replays the same pop as the change arrives. Strong: the main component is pressed deeper and pops with a twist and a rebound, the change travels down the connector, and the instance replays every beat of it. The connector's corner never moves.",
+      "category": "Vector editing & design",
+      "categoryId": "vector-editing",
+      "family": "generative-icons",
+      "stateful": false,
+      "previewReset": false,
+      "startState": "rest",
+      "endState": "rest",
+      "width": 32,
+      "height": 32,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "weights": [
+        1.5,
+        2,
+        2.5
+      ],
+      "motions": [
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "component-instance",
+          "motionId": "light",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.51,
+          "rest": 33,
+          "continuous": false
+        },
+        {
+          "direction": "forward",
+          "startState": "rest",
+          "endState": "rest",
+          "name": "component-instance-strong",
+          "motionId": "strong",
+          "fps": 60,
+          "frames": 144,
+          "active": 0.62,
+          "rest": 40,
+          "continuous": false
+        }
+      ],
+      "license": "MIT",
+      "aliases": [
+        "main component",
+        "master component",
+        "linked copy",
+        "reusable",
+        "design system",
+        "library component",
+        "propagate changes",
+        "push changes",
+        "overrides",
+        "smart object"
+      ],
+      "source": {
+        "set": "62-vector-editing",
+        "manifest": "62/assets/set.json",
+        "sha256": "2911698b63c43086217d5d6b9cf863f26c793ae35184b6d4aaf76008c4c59d9e"
+      },
+      "asset": {
+        "path": "assets/component-instance.lottie",
+        "sha256": "f730be17b70191bcff223383991166448cf3c1fcf7cc1f8edab041bcfc9eced1",
+        "bytes": 6001
+      }
+    }
+  }
+}

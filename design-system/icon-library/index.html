@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoCode 图标库</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--color-ink); background: white; font: 400 14px/1.5 var(--font-ui); }
+    main { max-width: 1120px; margin: auto; padding: 44px clamp(16px, 4vw, 48px); }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 28px; letter-spacing: -.04em; }
+    h2 { font-size: 18px; }
+    h3 { font-size: 16px; overflow-wrap: anywhere; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+    .row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .button { padding: 7px 12px; min-height: 34px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: white; white-space: nowrap; text-decoration: none; color: inherit; }
+    .button:hover { background: var(--color-hover); }
+    .button:disabled { color: var(--color-text-muted); opacity: .48; cursor: default; }
+    .primary { color: white; background: var(--color-action); border-color: var(--color-action); }
+    .primary:hover { background: var(--color-action-hover); }
+    .meta, footer { color: var(--color-text-muted); font-size: 13px; }
+    header p { margin-top: 3px; }
+    .comparison { margin: 28px 0 32px; padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+    .size-controls { display: flex; gap: 2px; border-radius: 8px; padding: 2px; background: var(--color-control-fill); }
+    .size-controls button { border: 1px solid transparent; border-radius: 6px; background: transparent; padding: 4px 8px; font-size: 13px; }
+    .size-controls button[aria-pressed="true"] { background: white; border-color: var(--color-border); }
+    .variants { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px; overflow: hidden; border-radius: 10px; margin: 14px 0 16px; }
+    .variant { background: var(--color-surface-subtle); text-align: center; padding: 16px 6px 12px; }
+    .sample { display: grid; place-items: center; height: 64px; }
+    .sample img { width: var(--preview-size, 24px); height: var(--preview-size, 24px); }
+    .selection, .pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .selection p { overflow-wrap: anywhere; }
+    .catalog-head { margin-bottom: 16px; }
+    input[type="search"] { width: min(100%, 290px); height: 36px; border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(126px,100%),1fr)); gap: 8px; }
+    .icon { min-width: 0; min-height: 80px; display: grid; grid-template-rows: 24px auto; place-items: center; align-content: center; gap: 6px; padding: 10px 6px; border: 1px solid var(--color-border-subtle); border-radius: 10px; background: white; }
+    .icon img { width: 24px; height: 24px; }
+    .icon span { font-size: 13px; overflow-wrap: anywhere; }
+    .icon:hover { background: var(--color-surface-subtle); }
+    .icon[aria-pressed="true"] { border-color: var(--color-border-hover); background: var(--color-control-fill); }
+    .catalog-foot, footer { margin-top: 16px; }
+    footer { padding-top: 16px; border-top: 1px solid var(--color-border-subtle); }
+    footer a { color: inherit; }
+    #empty { padding: 32px 8px; text-align: center; }
+    dialog { width: min(480px, 92%); padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+    dialog::backdrop { background: #0004; }
+    dialog textarea { display: block; width: 100%; height: 8em; margin: 10px 0; font: 13px/1.5 monospace; }
+    @media (max-width: 520px) {
+      main { padding-block: 24px; }
+      .comparison { margin: 20px 0 24px; padding: 14px; }
+      .grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      input[type="search"] { width: 100%; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="row">
+      <div><h1>NoCode 图标库</h1><p class="meta">基于 LottieFiles 的 Generative Icons</p></div>
+      <a class="button primary" href="nocode-outline.zip" download>下载整套 SVG</a>
+    </header>
+    <section class="comparison" aria-labelledby="compare-title">
+      <div class="row">
+        <h2 id="compare-title">线宽对比</h2>
+        <div class="size-controls" role="group" aria-label="对比显示尺寸">
+          <button type="button" data-size="16" aria-pressed="false">16px</button>
+          <button type="button" data-size="24" aria-pressed="true">24px</button>
+          <button type="button" data-size="32" aria-pressed="false">32px</button>
+        </div>
+      </div>
+      <div class="variants">
+        <div class="variant"><div class="sample"><img id="original" alt=""></div><p class="meta">原版 · 2</p></div>
+        <div class="variant"><div class="sample"><img id="custom" alt=""></div><p class="meta">NoCode · <span id="stroke-weight"></span></p></div>
+      </div>
+      <div class="row">
+        <div class="selection" aria-live="polite"><h3 id="icon-name" tabindex="-1"></h3><p id="icon-category" class="meta"></p></div>
+        <div class="selection"><span class="meta" id="copy-status" role="status"></span><button id="copy" class="button" type="button">复制 NoCode SVG</button></div>
+      </div>
+    </section>
+    <section aria-labelledby="catalog-title">
+      <div class="row catalog-head">
+        <h2 id="catalog-title">全部图标</h2>
+        <input id="search" type="search" placeholder="搜索图标名称或分类" aria-label="搜索图标名称或分类">
+      </div>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="meta" hidden>没有找到匹配的图标</p>
+      <div class="row catalog-foot">
+        <p id="count" class="meta" aria-live="polite"></p>
+        <div class="pagination" aria-label="图标分页"><button class="button" type="button" id="prev">上一页</button><button class="button" type="button" id="next">下一页</button></div>
+      </div>
+    </section>
+    <footer>Generative Icons © LottieFiles · <a href="LICENSE">MIT 许可</a></footer>
+  </main>
+  <dialog id="manual-copy" aria-labelledby="manual-title">
+    <h2 id="manual-title">手动复制 SVG</h2>
+    <textarea readonly aria-label="SVG 源码"></textarea>
+    <form method="dialog"><button class="button">完成</button></form>
+  </dialog>
+  <script src="catalog-data.js"></script>
+  <script>
+    const byId = id => document.getElementById(id);
+    const svgUrl = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    const pageSize = 42;
+    const demoNames = {
+      message: '首页 消息', book: '作品 书', folder: '项目 文件夹', star: '收藏 星标',
+      clock: '最近查看 历史', 'team-directory': '分享给我的 团队', search: '搜索 查找',
+      'sidebar-toggle': '侧边栏 展开 收起', 'new-folder': '新建合集', 'add-remove': '新建 添加',
+      'chevron-down': '向下', 'chevron-left': '向左', 'chevron-right': '向右',
+      'arrow-up': '发送 向上', 'arrow-up-right': '打开', 'more-options': '更多',
+      'attach-file': '附件', copy: '复制', 'app-grid': '应用', trash: '删除',
+      'component-instance': '组件', check: '勾选', close: '关闭', cube: '项目',
+      link: '链接', lock: '锁', refresh: '刷新', share: '分享', sparkle: '灵感'
+    };
+    const rank = new Map(Object.keys(demoNames).map((name, index) => [name, index]));
+    const icons = [...(window.NoCodeIconCatalog || [])].sort((a, b) =>
+      (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size) || a.id.localeCompare(b.id));
+    let matches = icons;
+    let page = 0;
+    let selected;
+
+    function select(icon) {
+      selected = icon;
+      byId('copy-status').textContent = '';
+      byId('icon-name').textContent = icon.id;
+      byId('icon-category').textContent = icon.category;
+      byId('original').src = svgUrl(icon.originalSvg);
+      byId('custom').src = svgUrl(icon.svg);
+      for (const tile of byId('grid').children) {
+        tile.setAttribute('aria-pressed', String(tile.dataset.id === icon.id));
+      }
+    }
+
+    function renderPage() {
+      const start = page * pageSize;
+      const end = Math.min(start + pageSize, matches.length);
+      const tiles = document.createDocumentFragment();
+      for (const icon of matches.slice(start, end)) {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'icon';
+        tile.dataset.id = icon.id;
+        tile.setAttribute('aria-pressed', String(icon === selected));
+        const glyph = new Image();
+        glyph.alt = '';
+        glyph.src = svgUrl(icon.svg);
+        const label = document.createElement('span');
+        label.textContent = icon.id;
+        tile.append(glyph, label);
+        tile.addEventListener('click', () => {
+          select(icon);
+          const comparison = document.querySelector('.comparison');
+          if (comparison.getBoundingClientRect().top < 0) {
+            comparison.scrollIntoView({block: 'start'});
+            byId('icon-name').focus({preventScroll: true});
+          }
+        });
+        tiles.append(tile);
+      }
+      byId('grid').replaceChildren(tiles);
+      byId('prev').disabled = start === 0;
+      byId('next').disabled = end >= matches.length;
+      byId('empty').hidden = matches.length > 0;
+      byId('count').textContent = matches.length ? `${start + 1}–${end} / ${matches.length} 个图标` : '0 个图标';
+    }
+
+    function changePage(step) {
+      page += step;
+      renderPage();
+      byId('grid').firstElementChild?.focus();
+    }
+    byId('prev').addEventListener('click', () => changePage(-1));
+    byId('next').addEventListener('click', () => changePage(1));
+    byId('search').addEventListener('input', event => {
+      const terms = event.target.value.trim().toLowerCase().split(/\s+/);
+      matches = icons.filter(icon => {
+        const keywords = [icon.id, icon.label, icon.category, demoNames[icon.id]].join(' ').toLowerCase();
+        return terms.every(term => keywords.includes(term));
+      });
+      page = 0;
+      renderPage();
+    });
+    const sizes = document.querySelectorAll('[data-size]');
+    for (const button of sizes) {
+      button.addEventListener('click', () => {
+        document.querySelector('.variants').style.setProperty('--preview-size', button.dataset.size + 'px');
+        for (const size of sizes) size.setAttribute('aria-pressed', String(size === button));
+      });
+    }
+
+    byId('copy').addEventListener('click', async () => {
+      const icon = selected;
+      try {
+        await navigator.clipboard.writeText(icon.svg);
+      } catch {
+        const dialog = byId('manual-copy');
+        const text = dialog.querySelector('textarea');
+        text.value = icon.svg;
+        dialog.showModal();
+        text.select();
+        try {
+          if (!document.execCommand('copy')) return;
+        } catch {
+          return;
+        }
+        dialog.close();
+      }
+      if (selected === icon) byId('copy-status').textContent = '已复制';
+    });
+    if (icons.length) {
+      byId('stroke-weight').textContent = window.NoCodeOutlineWeight;
+      select(icons[0]);
+      renderPage();
+    } else {
+      document.querySelector('.comparison').hidden = true;
+      byId('search').disabled = true;
+      byId('empty').textContent = '图标数据未加载。请将 catalog-data.js 与本页面放在同一目录。';
+      renderPage();
+    }
+  </script>
+</body>
+</html>
