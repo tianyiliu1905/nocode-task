@@ -138,16 +138,21 @@ if(!state.projectSpecificCopyEdition){
  state.projectSpecificCopyEdition=1;
  try{localStorage.setItem(key,JSON.stringify(state))}catch{}
 }
-// Split a few empty starter collections into standalone tasks; retain their source records.
+// Retain the source collections for the original standalone demo tasks.
+const retiredStandaloneCovers=new Set(['energy','architecture']);
 if(!state.standaloneTaskEdition){
- const taskNames={research:'整理用户研究资料',energy:'优化能源管理看板',architecture:'设计建筑事务所官网'};
  state.projects.forEach(p=>{
-  if(!taskNames[p.cover]||p.name!==coverCatalog.find(([cover])=>cover===p.cover)?.[1]+' · 合集'||state.works.some(w=>w.project===p.id)||state.templates.some(t=>t.projects.includes(p.id)))return;
+  if(p.cover!=='research'&&!retiredStandaloneCovers.has(p.cover))return;
+  if(p.name!==coverCatalog.find(([cover])=>cover===p.cover)?.[1]+' · 合集'||state.works.some(w=>w.project===p.id)||state.templates.some(t=>t.projects.includes(p.id)))return;
   const id='collection-task-'+p.id;
-  if(!state.works.some(w=>w.id===id))state.works.splice(2,0,{id,team:p.team,project:'',name:taskNames[p.cover],cover:p.cover,type:p.cover==='architecture'?'Website':'Tool',owner:p.members?.[0]?.name||'贾宝玉',mine:p.mine,status:'草稿',favorite:false,viewed:0,created:Date.now()});
+  if(p.cover==='research'&&!state.works.some(w=>w.id===id))state.works.splice(2,0,{id,team:p.team,project:'',name:'整理用户研究资料',cover:p.cover,type:'Tool',owner:p.members?.[0]?.name||'贾宝玉',mine:p.mine,status:'草稿',favorite:false,viewed:0,created:Date.now()});
   p.splitIntoTask=id;
  });
  state.standaloneTaskEdition=1;
+}
+if(state.standaloneTaskEdition===1){
+ state.works=state.works.filter(w=>!(w.id.startsWith('collection-task-')&&retiredStandaloneCovers.has(w.cover)));
+ state.standaloneTaskEdition=2;
  try{localStorage.setItem(key,JSON.stringify(state))}catch{}
 }
 // Add photographic examples once, preserving existing works and custom edits.
@@ -179,10 +184,6 @@ function personAvatar(name,klass='person-img'){
  const index=known[name]??Array.from(name||'').reduce((n,c)=>n+c.charCodeAt(0),0)%20;
  return `<img class="${klass} human-avatar" src="assets/avatars/soft-gradient/${String(index+1).padStart(2,'0')}.png" alt="${esc(name)}" title="${esc(name)}">`;
 }
-// Collaborators are display-only demo metadata, not access permissions.
-const demoCollaborators={w0:['林黛玉'],w1:['林黛玉','薛宝钗'],'file-example-slides-strategy':['林黛玉','薛宝钗'],'file-example-sheet-budget':['薛宝钗'],p0:['林黛玉','薛宝钗'],p2:['林黛玉']};
-function peopleFor(item){return [...new Set([item.owner||item.members?.[0]?.name||'贾宝玉',...(item.collaborators||demoCollaborators[item.id]||[]),...(item.members||[]).map(m=>m.name)])]}
-function avatarStack(item){const people=peopleFor(item);return `<span class="avatar-stack" role="group" aria-label="${esc(people.join('、'))}">${people.slice(0,3).map(n=>personAvatar(n)).join('')}${people.length>3?`<span class="avatar-overflow">+${people.length-3}</span>`:''}</span>`}
 let query='',mine=false,sort='new',status='全部',limit=6,creation=null,toastTimer;
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('浏览器存储不可用，本次修改仅在当前页面保留')}}
 function toast(message){const t=$('#toast');t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3200)}
@@ -193,53 +194,46 @@ const team=()=>state.teams.find(t=>t.id===state.team)||state.teams[0];
 const route=()=>location.hash.slice(1)||'home';
 function navigate(path){closePopover();query='';mine=false;status='全部';limit=6;if(route()===path)render();else location.hash=path}
 const currentProjects=()=>state.projects.filter(p=>!p.splitIntoTask);
-function match(list){let a=list.filter(x=>x.name.toLowerCase().includes(query.toLowerCase())&&(!mine||x.mine!==false));if(sort==='name')a=a.slice().sort((a,b)=>a.name.localeCompare(b.name,'zh'));else if(sort==='old')a=a.slice().reverse();return a}
+function workFilename(work){
+ const extension=work.type==='PPT'?'.pptx':work.type==='Docs'?'.docx':'';
+ if(!extension||work.name.toLowerCase().endsWith(extension))return work.name;
+ return work.name+extension;
+}
+function match(list){let a=list.filter(x=>workFilename(x).toLowerCase().includes(query.toLowerCase())&&(!mine||x.mine!==false));if(sort==='name')a=a.slice().sort((a,b)=>a.name.localeCompare(b.name,'zh'));else if(sort==='old')a=a.slice().reverse();return a}
 function searchBox(){return `<label class="search-box">${icon('1ce68',24)}<input type="search" id="search" aria-label="搜索" placeholder="搜索" value="${esc(query)}"></label>`}
 function header(title,actions='',withSearch=true){return `<div class="screen-head">${title.startsWith('<')?title:`<h2>${title}</h2>`}<div class="head-actions">${withSearch?searchBox():''}${actions}</div></div>`}
 function filters(withStatus=false,statusLabel='作品状态'){return `<div class="filters"><label><input type="checkbox" id="mine" ${mine?'checked':''}>我创建的</label>${withStatus?`<select id="status" aria-label="${esc(statusLabel)}">${['全部','已发布','草稿'].map(s=>`<option ${status===s?'selected':''}>${s}</option>`).join('')}</select>`:''}<select id="sort" aria-label="排序方式"><option value="new" ${sort==='new'?'selected':''}>默认排序</option><option value="old" ${sort==='old'?'selected':''}>最早创建</option><option value="name" ${sort==='name'?'selected':''}>名称排序</option></select></div>`}
-const folderCoverColors={"assets/covers/web-cn-analytics.png":"#6f9755","assets/covers/web-cn-operations.png":"#347ab0","assets/covers/web-cn-studio.png":"#c6cc65","assets/covers/web-cn-platform.png":"#7967c9","assets/covers/web-cn-crm.png":"#509174","assets/covers/web-cn-finance.png":"#5479b8","assets/covers/web-cn-hr.png":"#9071c4","assets/covers/web-cn-logistics.png":"#4d9b8e","assets/covers/web-cn-support.png":"#72a563","assets/covers/web-cn-commerce.png":"#ed7c78","assets/covers/web-cn-security.png":"#c99445","assets/covers/web-cn-research.png":"#ad6879","assets/covers/web-cn-energy.png":"#55a577","assets/covers/web-cn-architecture.png":"#b6a087","assets/covers/web-cn-audio.png":"#7b8b9c","assets/covers/web-cn-travel.png":"#c39b79","assets/covers/web-cn-developer.png":"#7989ba","assets/covers/web-cn-events.png":"#af8ebc"};
-function folderColor(item){return folderCoverColors[coverFor(item).split('?')[0]]||"#b9c2be"}
-const folderPreviewIndex=new Map();
-function folderPreviews(p){
- const entries=[p,...state.works.filter(w=>w.project===p.id),...state.templates.filter(t=>t.team===p.team&&(!t.projects.length||t.projects.includes(p.id)))];
- return entries.filter((item,i)=>entries.findIndex(other=>coverFor(other)===coverFor(item))===i);
+function projectCard(p){
+ return `<article class="project-card folder-card">
+  <div class="folder-preview">
+   <button class="project-cover" data-action="project" data-id="${p.id}" aria-label="打开项目 ${esc(p.name)}">
+    <span class="folder-sheet folder-sheet-back" aria-hidden="true"></span>
+    <span class="folder-sheet" aria-hidden="true"></span>
+   </button>
+   <svg class="folder-front" viewBox="0 0 300 128" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 12Q0 1 12 1H174Q180 1 184 6L198 20Q202 24 210 24H288Q299 24 300 36V128H0Z"/>
+   </svg>
+   <button class="icon-btn preview-action work-more" data-action="project-settings" data-id="${p.id}" aria-label="合集操作：${esc(p.name)}" aria-haspopup="dialog" title="合集设置">${icon('qi-more')}</button>
+  </div>
+  <div class="project-meta"><button class="project-name" data-action="project" data-id="${p.id}">${esc(p.name.replace(/\s*·\s*合集$/,''))}</button></div>
+ </article>`;
 }
-function folderArrow(p,direction){return `<button type="button" class="folder-arrow ${direction<0?'previous':'next'}" data-action="folder-preview" data-id="${esc(p.id)}" data-direction="${direction}" aria-label="${direction<0?'上':'下'}一个预览：${esc(p.name)}">${icon(direction<0?'qi-chevron-left':'qi-chevron-right',16)}</button>`}
-function folderDocuments(previews,index=0){
- return ['left','right','center'].map((position,i)=>{
-  const item=previews[(index+i)%previews.length];
-  const cover=coverFor(item,previews.length===1?i:0);
-  return `<span class="folder-document folder-document-${position}" aria-hidden="true"><img src="${cover}" alt="" loading="lazy"></span>`;
- }).join('');
-}
-// Draw in actual CSS pixels so the front follows the preview's clipping radius.
-function fitFolderOutlines(){
- $$('.folder-art-front',main).forEach(front=>{
-  const svg=$('.folder-front',front),path=svg?.querySelector('path:last-child');
-  const w=front.clientWidth,h=front.clientHeight;
-  if(!path||!w||!h)return;
-  const sx=w/300,sy=h/128,s=.3;
-  const r=Math.min(parseFloat(getComputedStyle(front.closest('.folder-preview')).borderRadius)||20,w/2,h/2)-s;
-  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  path.setAttribute('d',`M${s} ${12*sy}Q${s} ${sy} ${12*sx} ${sy}H${174*sx}Q${180*sx} ${sy} ${184*sx} ${6*sy}L${198*sx} ${20*sy}Q${202*sx} ${24*sy} ${210*sx} ${24*sy}H${288*sx}Q${w-s} ${24*sy} ${w-s} ${36*sy}V${h-r-s}Q${w-s} ${h-s} ${w-r-s} ${h-s}H${r+s}Q${s} ${h-s} ${s} ${h-r-s}Z`);
- });
-}
-function projectCard(p){const previews=folderPreviews(p),preview=previews[(folderPreviewIndex.get(p.id)||0)%previews.length];let works=state.works.filter(w=>w.project===p.id),templates=state.templates.filter(t=>t.team===p.team&&(!t.projects.length||t.projects.includes(p.id)));return `<article class="project-card folder-card" style="--folder-tint:${folderColor(preview)}"><div class="folder-preview"><button class="project-cover" data-action="project" data-id="${p.id}" aria-label="打开项目 ${esc(p.name)}">${folderDocuments(previews,folderPreviewIndex.get(p.id)||0)}</button><div class="folder-art-front" aria-hidden="true"><svg class="folder-front" viewBox="0 0 300 128" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q0 1 12 1H174Q180 1 184 6L198 20Q202 24 210 24H288Q299 24 300 36V128H0Z" fill="white"/><path d="M0.5 12Q0.5 1 12 1H174Q180 1 184 6L198 20Q202 24 210 24H288Q299.5 24 299.5 36V107.5Q299.5 127.5 279.5 127.5H20.5Q0.5 127.5 0.5 107.5Z" fill="none" stroke="#dedede" stroke-width="0.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div></div><div class="project-meta"><div><button class="project-name" data-action="project" data-id="${p.id}">${esc(p.name.replace(/\s*·\s*合集$/,''))}</button><div class="project-count folder-people"><span>${works.length}作品 ${templates.length}模板</span></div></div><button class="icon-btn" data-action="project-settings" data-id="${p.id}" aria-label="合集操作：${esc(p.name)}" title="合集设置">${icon('qi-more')}</button></div></article>`}
 function workPreview(w){
  const kind=({PPT:'slides',Excel:'sheet',Docs:'document'})[w.type]||'website';
  return `<div class="work-stage stage-${kind}" aria-hidden="true"><div class="file-mockup mock-${kind}"><img src="${coverFor(w)}" alt="" loading="lazy"></div></div>`;
 }
-function cardTime(item,now=Date.now()){
- const date=new Date(item.created);
- if(!item.created||!Number.isFinite(date.getTime())||date.getUTCFullYear()<2000)return '<span class="card-time">时间未记录</span>';
- const zone={timeZone:'Asia/Shanghai'};
- const full=new Intl.DateTimeFormat('zh-CN',{...zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date);
- const calendarDay=value=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{...zone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(value).map(p=>[p.type,p.value]));return Date.UTC(+parts.year,+parts.month-1,+parts.day)/86400000};
- const days=calendarDay(new Date(now))-calendarDay(date);
- const label=days===0?new Intl.DateTimeFormat('zh-CN',{...zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date):days===1?'昨天':days>=2&&days<7?`${days}天前`:new Intl.DateTimeFormat('en-US',{...zone,month:'2-digit',day:'2-digit'}).format(date);
- return `<time class="card-time" datetime="${date.toISOString()}" title="创建于 ${full}">${label}</time>`;
+function workCard(w){
+ const name=esc(workFilename(w));
+ return `<article class="work-card">
+  <div class="work-cover">
+   ${workPreview(w)}
+   <button class="open-work" data-action="open-work" data-id="${w.id}" aria-label="查看 ${name}"></button>
+   <button class="icon-btn preview-action favorite-btn" data-action="favorite" data-id="${w.id}" aria-label="${w.favorite?'取消收藏':'收藏'} ${name}" aria-pressed="${!!w.favorite}">${icon('cd3fe')}</button>
+   <button class="icon-btn preview-action work-more" data-action="work-menu" data-id="${w.id}" aria-label="更多操作：${name}" aria-haspopup="menu" aria-expanded="false">${icon('qi-more')}</button>
+  </div>
+  <div class="work-info"><button class="work-name" data-action="open-work" data-id="${w.id}">${name}</button></div>
+ </article>`;
 }
-function workCard(w){return `<article class="work-card"><div class="work-cover">${workPreview(w)}<button class="open-work" data-action="open-work" data-id="${w.id}" aria-label="查看 ${esc(w.name)}"></button><div class="work-hover-actions">${btn('编辑','edit-work','primary',w.id)}</div><button class="icon-btn favorite-btn" data-action="favorite" data-id="${w.id}" aria-label="${w.favorite?'取消收藏':'收藏'} ${esc(w.name)}" aria-pressed="${!!w.favorite}">${icon('cd3fe')}</button></div><div class="work-info"><div class="work-text"><div class="work-title-row"><button class="work-name" data-action="open-work" data-id="${w.id}">${esc(w.name)}</button></div><div class="muted work-owner">${avatarStack(w)}<span>${esc(w.owner)}${peopleFor(w).length>1?' 等'+peopleFor(w).length+'人':''}</span>${cardTime(w)}</div></div><button class="icon-btn work-more" data-action="work-menu" data-id="${w.id}" aria-label="更多操作：${esc(w.name)}" aria-haspopup="menu" aria-expanded="false">${icon('qi-more')}</button></div></article>`}
 function workGrid(works){const items=match(works).filter(w=>status==='全部'||w.status===status);return items.length?`<div class="cards">${items.map(workCard).join('')}</div>`:empty(query?'没有找到匹配的作品，换个关键词试试':'这里还没有作品')}
 const selectedBranches=new Map();
 const expandedProjects=new Set();
@@ -307,14 +301,13 @@ function projectPeople(p,templates,compact=false){
 function taskWorkCard(task){
  return workCard(task)
   .replace('<article class="work-card">','<article class="work-card task-card">')
-  .replace(/<div class="work-hover-actions">[\s\S]*?<\/div>/,'')
   .replaceAll('data-action="open-work"','data-action="edit-space-task"')
   .replaceAll('data-action="favorite"','data-action="favorite-space-task"')
   .replaceAll('data-action="work-menu"','data-action="space-task-menu"');
 }
-function taskPanel(t,panelId='branch-tasks'){
+function taskPanel(t,panelId='branch-tasks',withCreateAction=true){
  const tasks=tasksFor(t);
- return `<section class="branch-tasks"><div class="task-area" id="${esc(panelId)}" role="tabpanel" aria-labelledby="branch-tab-${esc(t.id)}" tabindex="0">${tasks.length?`<div class="task-grid">${tasks.map(taskWorkCard).join('')}</div>`:empty('这个分支还没有任务')}</div><div class="template-create-action">${btn(controlIcon()+'基于此模版创建作品','use-template','create-from-template',t.id)}</div></section>`;
+ return `<section class="branch-tasks"><div class="task-area" id="${esc(panelId)}" role="tabpanel" aria-labelledby="branch-tab-${esc(t.id)}" tabindex="0">${tasks.length?`<div class="task-grid">${tasks.map(taskWorkCard).join('')}</div>`:empty('这个分支还没有任务')}</div>${withCreateAction?`<div class="template-create-action">${btn(controlIcon()+'基于此模版创建作品','use-template','create-from-template',t.id)}</div>`:''}</section>`;
 }
 function addSpaceTemplate(projectId){
  const p=repositoryGroups().find(p=>p.id===(projectId||route().split('/')[1]));if(!p)return;
@@ -345,9 +338,17 @@ function repositoryCard(p){
  const count=repositoryWorkCount(p,templates),open=expandedProjects.has(p.id);
  const selected=templates.find(t=>t.id===selectedBranches.get(p.id))||templates[0];
  if(selected)selectedBranches.set(p.id,selected.id);
- return `<section class="project-accordion" data-project-id="${esc(p.id)}"><button class="space-card" id="project-toggle-${esc(p.id)}" data-action="toggle-project" data-id="${esc(p.id)}" aria-expanded="${open}" aria-controls="project-content-${esc(p.id)}"><span class="project-expand-caret" aria-hidden="true">${window.GenerativeIcons.svg("right","project-caret-icon")}</span><span class="space-card-body"><span class="space-card-title">${esc(p.name)}</span><span class="space-card-count">${templates.length} 个模板 · ${count} 个作品${projectPeople(p,templates,true)}</span></span></button><div class="project-reveal" ${open?'':'hidden'}><div class="inline-project-content" id="project-content-${esc(p.id)}" role="region" aria-labelledby="project-toggle-${esc(p.id)}"><span class="inline-column-label template-column-label">${window.GenerativeIcons.svg("copy","template-root-icon")}<span>模版</span><button class="add-space-template add-template-heading" data-action="add-space-template" data-id="${esc(p.id)}">${controlIcon()}添加模板</button></span><span class="inline-column-label works-column-label">作品</span><div class="inline-template-column"><div class="branch-grid" role="tablist" aria-orientation="vertical" aria-label="${esc(p.name)}的模板">${templates.map(t=>branchCard(t,selected?.id,'branch-tasks-'+p.id)).join('')}</div></div>${selected?taskPanel(selected,'branch-tasks-'+p.id):empty('没有找到匹配的模板')}</div></div></section>`;
+ return `<section class="project-accordion" data-project-id="${esc(p.id)}"><button class="space-card" id="project-toggle-${esc(p.id)}" data-action="toggle-project" data-id="${esc(p.id)}" aria-expanded="${open}" aria-controls="project-content-${esc(p.id)}"><span class="space-card-body"><span class="space-card-title"><span class="project-title-text">${esc(p.name)}</span><span class="project-expand-caret" aria-hidden="true">${window.GenerativeIcons.svg("right","project-caret-icon")}</span></span><span class="space-card-count project-template-count">${templates.length} 个模板</span><span class="space-card-count project-work-count">${count} 个作品</span>${projectPeople(p,templates,true)}</span></button><div class="project-reveal" ${open?'':'hidden'}><div class="inline-project-content" id="project-content-${esc(p.id)}" role="region" aria-labelledby="project-toggle-${esc(p.id)}"><span class="inline-column-label template-column-label"><span>模版</span><button class="add-space-template add-template-heading" data-action="add-space-template" data-id="${esc(p.id)}">添加模板</button></span><span class="inline-column-label works-column-label"><span>作品</span>${selected?btn('新建作品','use-template','primary small create-project-work',selected.id):''}</span><div class="inline-template-column"><div class="branch-grid" role="tablist" aria-orientation="vertical" aria-label="${esc(p.name)}的模板">${templates.map(t=>branchCard(t,selected?.id,'branch-tasks-'+p.id)).join('')}</div></div>${selected?taskPanel(selected,'branch-tasks-'+p.id,false):empty('没有找到匹配的模板')}</div></div><button class="icon-btn project-row-more" data-action="repository-menu" data-id="${esc(p.id)}" aria-label="更多操作：${esc(p.name)}" aria-haspopup="menu" aria-expanded="false">${icon('qi-more')}</button></section>`;
 }
 function templateCard(t){return `<article class="template-card"><div class="template-cover"><div class="template-image"><img src="${coverFor(t)}" alt="网站首屏预览" loading="lazy"></div></div><div class="template-name">${icon('ba5a7')}${esc(t.name)}</div><div class="muted">${esc(t.description||'暂无描述')}</div><div class="template-owner">${personAvatar('林黛玉')}林黛玉 · 模板</div>${btn(icon('b9d7b')+'用此模板生成','use-template','',t.id)}</article>`}
+function minimumInlinePanelHeight(panel){
+ if(matchMedia('(max-width:700px)').matches)return 0;
+ const list=$('.inline-template-column .branch-grid',panel),cards=$$('.branch-card',list);
+ const style=getComputedStyle(panel),listStyle=getComputedStyle(list);
+ const listHeight=cards.reduce((height,card)=>height+card.getBoundingClientRect().height,0)+Math.max(0,cards.length-1)*parseFloat(listStyle.rowGap);
+ const headerHeight=Math.max($('.template-column-label',panel).getBoundingClientRect().height,$('.works-column-label',panel).getBoundingClientRect().height);
+ return Math.min(540,Math.ceil(listHeight+headerHeight+parseFloat(style.rowGap)+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)));
+}
 function fitInlineProjectPanels(){
  if(main.dataset.page!=='templates')return;
  const viewport=main.getBoundingClientRect();
@@ -358,9 +359,10 @@ function fitInlineProjectPanels(){
   const top=reveal.getBoundingClientRect().top;
   const fallback=stickyBottom+(header?.getBoundingClientRect().height||48);
   const visibleTop=top>=viewport.top&&top<viewport.bottom-100?top:fallback;
-  return [reveal,panel,Math.max(100,Math.floor(viewport.top+main.clientHeight-visibleTop-16))];
+  return [reveal,panel,Math.max(100,Math.floor(viewport.top+main.clientHeight-visibleTop-16)),minimumInlinePanelHeight(panel)];
  });
- limits.forEach(([reveal,panel,height])=>{
+ limits.forEach(([reveal,panel,height,minimum])=>{
+  panel.style.setProperty('--project-panel-min-height',minimum+'px');
   const limit=height+'px';
   if(panel.style.getPropertyValue('--project-panel-limit')!==limit)panel.style.setProperty('--project-panel-limit',limit);
   if(reveal.dataset.animating!=='true'&&expandedProjects.has(reveal.parentElement.dataset.projectId))reveal.style.height='auto';
@@ -393,7 +395,9 @@ function toggleInlineProject(id,animate=true){
  }
  reveal.hidden=false;
  if(scrollDelta)main.scrollTop+=scrollDelta;
- const target=opening?Math.min(540,limit):0;
+ const minimum=opening?minimumInlinePanelHeight(panel):0;
+ if(opening)panel.style.setProperty('--project-panel-min-height',minimum+'px');
+ const target=opening?Math.max(minimum,Math.min(540,limit)):0;
  if(!animate||reduce){
   delete reveal.dataset.animating;
   reveal.style.height=opening?'auto':'0px';
@@ -432,9 +436,9 @@ function render(){
  window.renderTaskConversation({main,app,task,cover:coverFor(task),save,back,esc,icon});return;
  }
  if(page==='home'){main.innerHTML=homeHTML;bindHome();if(creation){const strip=document.createElement('div');strip.className='context-strip';strip.textContent=`当前创建：${creation.template?'基于 '+creation.template.name+' · ':''}${creation.project?.name||(state.repositoryProjects||[]).find(p=>p.id===creation.template?.repositoryProject)?.name||'独立作品'}`;main.prepend(strip);if(creation.template){$('#prompt').value='基于 '+creation.template.name+' 创建：';$('#prompt').dispatchEvent(new Event('input'))}}return}
- let html='';const works=state.works.filter(w=>!hiddenPhotoExampleIds.has(w.id)&&w.id!=='file-example-slides-strategy');
+ let html='';const works=state.works.filter(w=>!hiddenPhotoExampleIds.has(w.id)&&w.id!=='file-example-slides-strategy'&&w.id!=='w2');
  if(page==='portfolio'){
- html='<div class="list-sticky">'+header('作品',btn(icon('d7fc4')+'新建合集','new-project')+btn(icon('5b83a')+'新建作品','new-work','primary'),false);
+ html='<div class="list-sticky">'+header('作品',`<button type="button" class="ui-btn collection-icon-button" data-action="new-project" aria-label="新建合集" title="新建合集">${icon('d7fc4')}</button>`+btn(icon('5b83a')+'新建作品','new-work','primary'),false);
  const folders=currentProjects(), combined=folders.slice(0,2).map(p=>({...p,entryKind:'folder'}));
  // Lead with four collections; keep the remaining content below that row.
  works.forEach(w=>combined.push({...w,entryKind:'work'}));
@@ -446,7 +450,7 @@ function render(){
  html=header(`<div class="crumb"><button data-route="portfolio">全部作品</button><span>/</span><h2>${esc(p.name.replace(/\s*·\s*合集$/,''))}</h2></div>`,btn('设置','project-settings','',pid)+btn(icon('5b83a')+'新建作品','new-work','primary',pid));
  html+=`<div class="section-head"><h3>作品</h3>${filters(true)}</div>`+workGrid(works.filter(w=>w.project===pid));
  }else if(page==='templates'){
- html='<div class="list-sticky">'+header('<div class="project-heading"><h2>项目</h2><div class="project-team-slot"></div></div>',btn(icon('24b66')+'新建项目','new-template','primary'),false);
+ html='<div class="list-sticky">'+header('<div class="project-heading"><h2>项目</h2><div class="project-team-slot"></div></div>',btn(icon('24b66')+'新建项目','new-template'),false);
  html+=`<div class="section-head">${searchBox()}${filters(true,'模板状态')}</div></div>`;
  let groups=repositoryGroups().filter(p=>!mine||(p.mine??p.owner==='贾宝玉'));
  if(sort==='name')groups.sort((a,b)=>a.name.localeCompare(b.name,'zh'));
@@ -455,7 +459,10 @@ function render(){
   const templates=repositoryTemplates(p),matching=templates.filter(t=>status==='全部'||(t.status||'已发布')===status);
   return (status==='全部'||matching.length)&&([p.name,p.description,...matching.flatMap(t=>[t.name,t.description,t.branch])].join(' ').toLowerCase().includes(query.toLowerCase()));
  });
- html+=groups.length?`<div class="space-grid">${groups.map(repositoryCard).join('')}</div>`:empty('没有找到匹配的项目');
+ html+=`<div class="space-grid">
+  <div class="project-list-heading"><span>项目名称</span><span class="project-count-heading">模板</span><span class="project-count-heading">作品</span><span class="project-people-heading">项目人员</span></div>
+  ${groups.length?groups.map(repositoryCard).join(''):empty('没有找到匹配的项目')}
+ </div>`;
  }else if(page==='space'){
  const p=repositoryGroups().find(p=>p.id===pid);if(!p){navigate('templates');return}
  html=header('<div class="crumb"><button data-route="templates">项目</button><span>/</span><h2>项目空间</h2></div>','',false);
@@ -471,18 +478,35 @@ function render(){
  html=header(title)+`<div class="section-head"><h3>作品</h3>${filters(true)}</div>`+workGrid(list);
  }
  main.innerHTML=`<section class="screen">${html}</section>`;
- fitFolderOutlines();
  if(page==='templates'){teamButton.hidden=false;$('.project-team-slot',main).append(teamButton);requestAnimationFrame(fitInlineProjectPanels);}
  $('#search',main)?.addEventListener('input',e=>{const pos=e.target.selectionStart;query=e.target.value;render();$('#search').focus();try{$('#search').setSelectionRange(pos,pos)}catch{}});
  $('#mine',main)?.addEventListener('change',e=>{mine=e.target.checked;render();$('#mine').focus()});$('#sort',main)?.addEventListener('change',e=>{sort=e.target.value;render();$('#sort').focus()});$('#status',main)?.addEventListener('change',e=>{status=e.target.value;render();$('#status').focus()});
 }
 function bindHome(){window.initStretchCat?.();window.initPromptRotation?.();const prompt=$('#prompt');prompt.addEventListener('input',()=>{$('#send').disabled=!prompt.value.trim();$('#composer').classList.toggle('has-text',!!prompt.value)});$$('.suggestions button').forEach(b=>b.onclick=()=>{prompt.value=b.textContent;prompt.dispatchEvent(new Event('input'));prompt.focus()});$('#attach').onclick=()=>$('#file').click();$('#file').onchange=e=>$('#attachment').textContent=e.target.files[0]?.name||'';$('#improve').onclick=()=>{if(!prompt.value.trim())return toast('先描述你想创建的内容');prompt.value+='，包含清晰的导航、核心操作和空状态提示。';prompt.dispatchEvent(new Event('input'))};$('#composer').onsubmit=e=>{e.preventDefault();if(!prompt.value.trim())return;const name=prompt.value.trim();state.works.unshift({id:uid(),team:team().id,project:creation?.project?.id||'',repositoryProject:creation?.template?.repositoryProject||'',templateId:creation?.template?.id||'',name:name.slice(0,32),description:name,type:'Website',owner:'贾宝玉',mine:true,status:'草稿',favorite:false,viewed:0,created:Date.now()});save();const dest=creation?.project?'project/'+creation.project.id:'portfolio';creation=null;navigate(dest);toast('已保存需求草稿')};}
 let popover;
-function closePopover(){$$('[data-action=work-menu][aria-expanded=true],[data-action=space-task-menu][aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));popover?.remove();popover=null;$('.account').setAttribute('aria-expanded','false')}
+function closePopover(){
+ const repositoryTrigger=$('[data-action="repository-menu"][aria-expanded="true"]');
+ const restoreRepositoryFocus=repositoryTrigger&&popover?.contains(document.activeElement);
+ $$('[data-action=work-menu][aria-expanded=true],[data-action=space-task-menu][aria-expanded=true],[data-action=repository-menu][aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));popover?.remove();popover=null;$('.account').setAttribute('aria-expanded','false');
+ if(restoreRepositoryFocus)repositoryTrigger.focus({preventScroll:true});
+}
+function repositoryMenu(button,id){
+ closePopover();
+ const rect=button.getBoundingClientRect();
+ button.setAttribute('aria-expanded','true');
+ popover=document.createElement('div');
+ popover.className='popover work-menu';
+ popover.setAttribute('role','menu');
+ popover.innerHTML=`<button role="menuitem" data-action="toggle-project" data-id="${esc(id)}">${expandedProjects.has(id)?'收起项目':'展开项目'}</button><button role="menuitem" data-action="add-space-template" data-id="${esc(id)}">添加模板</button>`;
+ document.body.append(popover);
+ popover.style.left=Math.max(12,Math.min(rect.right-popover.offsetWidth,innerWidth-popover.offsetWidth-12))+'px';
+ popover.style.top=Math.max(12,Math.min(rect.bottom+6,innerHeight-popover.offsetHeight-12))+'px';
+ $('button',popover).focus();
+}
 function workMenu(button,id){
  closePopover();const rect=button.getBoundingClientRect();button.setAttribute('aria-expanded','true');
  popover=document.createElement('div');popover.className='popover work-menu';popover.setAttribute('role','menu');
- popover.innerHTML=[['open-work','预览'],['work-settings','设置'],['copy-work','复制作品'],['delete-work','删除作品']].map(([action,label])=>`<button role="menuitem" data-action="${action}" data-id="${esc(id)}" ${action==='delete-work'?'class="danger"':''}>${label}</button>`).join('');
+ popover.innerHTML=[['open-work','预览'],['edit-work','编辑'],['work-settings','设置'],['copy-work','复制作品'],['delete-work','删除作品']].map(([action,label])=>`<button role="menuitem" data-action="${action}" data-id="${esc(id)}" ${action==='delete-work'?'class="danger"':''}>${label}</button>`).join('');
  document.body.append(popover);popover.style.left=Math.max(12,Math.min(rect.right-popover.offsetWidth,innerWidth-popover.offsetWidth-12))+'px';popover.style.top=Math.max(12,Math.min(rect.bottom+6,innerHeight-popover.offsetHeight-12))+'px';$('button',popover).focus();
 }
 function editWork(id,settingsOnly=false){
@@ -512,7 +536,7 @@ function addMember(members,kind,refresh){const layer=dialog('添加成员',`<for
 function bindMembers(layer,members,kind,refresh){$('[data-add-member]',layer).onclick=()=>addMember(members,kind,refresh);$$('[data-member]',layer).forEach(s=>s.onchange=()=>{members.find(m=>m.id===s.dataset.member).role=s.value;save()});$$('[data-remove-member]',layer).forEach(b=>b.onclick=()=>{members.splice(members.findIndex(m=>m.id===b.dataset.removeMember),1);save();refresh()})}
 function newTeam(){const members=[member()];let layer;const refresh=()=>{$('.member-list',layer).innerHTML=memberRows(members,'team');bindMembers(layer,members,'team',refresh)};layer=dialog('创建团队',`<form>${field('name','团队名称','',true)}<div class="members-title"><h3>成员权限</h3><button type="button" class="ui-btn" data-add-member>添加成员</button></div><div class="member-section-title">个人 / 团队</div><div class="member-list"></div>${footer()}</form>`,{width:548});refresh();$('form',layer).onsubmit=e=>{e.preventDefault();const name=$('[name=name]',layer).value.trim();if(!name)return;const t={id:uid(),name,members};state.teams.push(t);state.projectTeam=t.id;save();closeDialog();navigate('templates');toast('团队已创建')}}
 function settings(p){const kind=p?'project':'team',model=p||projectTeam();let tab='members',layer;const tabPrefix='settings-'+uid();const refresh=()=>{const body=$('.settings-body',layer);body.innerHTML=tab==='members'?`<div class="members-title"><h3>成员权限</h3><button class="ui-btn" data-add-member>添加成员</button></div><div class="member-section-title">个人 / 团队</div>${memberRows(model.members,kind)}`:`<form>${field('name','项目名称',model.name,true)}<label class="field"><span>归属团队</span><input value="${esc(team().name)}" disabled></label><label class="field"><span>项目描述</span><textarea name="description" maxlength="2000">${esc(model.description)}</textarea></label><div class="dialog-actions"><button type="submit" class="ui-btn primary">保存修改</button></div></form>`;if(tab==='members')bindMembers(layer,model.members,kind,()=>{save();refresh()});else $('form',body).onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('name').trim())return;model.name=f.get('name').trim();model.description=f.get('description');save();render();toast('项目设置已保存')};$$('[data-tab]',layer).forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===tab);b.tabIndex=b.dataset.tab===tab?0:-1});body.setAttribute('aria-labelledby',tabPrefix+'-'+tab)};layer=dialog(p?'项目设置':'团队设置',`<div class="tabs" role="tablist"><button id="${tabPrefix}-members" data-tab="members" role="tab" aria-controls="${tabPrefix}-panel">${p?'项目':'团队'}成员</button><button disabled title="暂不可用">开发规范</button><button id="${tabPrefix}-basic" data-tab="basic" role="tab" aria-controls="${tabPrefix}-panel" ${p?'':'disabled title="暂不可用"'}>基础设置</button></div><div class="settings-body" id="${tabPrefix}-panel" role="tabpanel" tabindex="0"></div>`,{width:800});$$('[data-tab]',layer).forEach(b=>{b.onclick=()=>{tab=b.dataset.tab;refresh()};b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const enabled=$$('[data-tab]:not([disabled])',layer),index=enabled.indexOf(b);const next=e.key==='Home'?0:e.key==='End'?enabled.length-1:(index+(e.key==='ArrowRight'?1:-1)+enabled.length)%enabled.length;tab=enabled[next].dataset.tab;refresh();enabled[next].focus()}});refresh()}
-function openWork(id){const w=state.works.find(w=>w.id===id);if(!w)return;w.viewed=Date.now();save();dialog(w.name,`<img class="preview-image" src="${coverFor(w)}" alt="${esc(w.name)}首屏预览">${w.description?`<p>${esc(w.description)}</p>`:''}<div class="dialog-actions"><button class="ui-btn" data-close>关闭</button></div>`,{width:800});if(route()==='recent')render()}
+function openWork(id){const w=state.works.find(w=>w.id===id);if(!w)return;w.viewed=Date.now();save();dialog(workFilename(w),`<img class="preview-image" src="${coverFor(w)}" alt="${esc(w.name)}首屏预览">${w.description?`<p>${esc(w.description)}</p>`:''}<div class="dialog-actions"><button class="ui-btn" data-close>关闭</button></div>`,{width:800});if(route()==='recent')render()}
 function wizard(existing){
  const data=existing?structuredClone(existing):{id:uid(),team:projectTeam().id,name:'',description:'',repo:'',branch:'',branchType:'',command:'',path:'',host:'',deploy:[],projects:[],step:0};let committed=false,layer;
  const persist=()=>{const i=state.drafts.findIndex(d=>d.id===data.id);if(i>=0)state.drafts[i]=structuredClone(data);else state.drafts.unshift(structuredClone(data));save()};
@@ -540,8 +564,9 @@ document.addEventListener('click',e=>{
  const routeButton=e.target.closest('[data-route]');if(routeButton){creation=null;navigate(routeButton.dataset.route);return}
  const b=e.target.closest('[data-action]');if(!b){const message=e.target.closest('[data-message]');if(message)toast(message.dataset.message);return}
  const id=b.dataset.id;switch(b.dataset.action){
- case 'toggle-project':toggleInlineProject(id,e.detail!==0);break;
- case 'add-space-template':addSpaceTemplate(id);break;
+ case 'toggle-project':closePopover();toggleInlineProject(id,e.detail!==0);break;
+ case 'repository-menu':repositoryMenu(b,id);break;
+ case 'add-space-template':closePopover();addSpaceTemplate(id);break;
  case 'preview-space-task':{const task=state.spaceTasks.find(t=>t.id===id);if(task)dialog(task.name,`<img class="preview-image" src="${coverFor(task)}" alt="${esc(task.name)}"><p>${esc(task.description)}</p>`,{width:800});break}
  case 'favorite-space-task':{const task=state.spaceTasks.find(t=>t.id===id);if(task){task.favorite=!task.favorite;save();render();$$('[data-action="favorite-space-task"]').find(b=>b.dataset.id===id)?.focus()}break}
  case 'space-task-menu':{closePopover();b.setAttribute('aria-expanded','true');const rect=b.getBoundingClientRect();popover=document.createElement('div');popover.className='popover work-menu';popover.setAttribute('role','menu');popover.innerHTML=`<button role="menuitem" data-action="preview-space-task" data-id="${esc(id)}">预览</button><button role="menuitem" data-action="space-task-settings" data-id="${esc(id)}">设置</button><button role="menuitem" data-action="delete-space-task" data-id="${esc(id)}" class="danger">删除任务</button>`;document.body.append(popover);popover.style.left=Math.max(12,Math.min(rect.right-popover.offsetWidth,innerWidth-popover.offsetWidth-12))+'px';popover.style.top=Math.max(12,Math.min(rect.bottom+6,innerHeight-popover.offsetHeight-12))+'px';$('button',popover).focus();break}
@@ -550,15 +575,6 @@ document.addEventListener('click',e=>{
  case 'new-space-task':editSpaceTask(id);break;
  case 'edit-space-task':{const task=state.spaceTasks.find(t=>t.id===id);if(task){task.conversationReturn=route();save();navigate('chat/'+id)}break}
  case 'space-task-settings':{const task=state.spaceTasks.find(t=>t.id===id);if(task)editSpaceTask(task.templateId,task);break}
- case 'folder-preview':{
-  const p=state.projects.find(p=>p.id===id);if(!p)break;
-  const previews=folderPreviews(p),next=((folderPreviewIndex.get(id)||0)+Number(b.dataset.direction)+previews.length)%previews.length;
-  folderPreviewIndex.set(id,next);
-  const cover=b.closest('.folder-preview').querySelector('.project-cover');
-  b.closest('.folder-card').style.setProperty('--folder-tint',folderColor(previews[next]));
-  cover.innerHTML=folderDocuments(previews,next);
-  break;
- }
  case 'preview-template':{
   const t=state.templates.find(t=>t.id===id);if(!t)break;
   dialog(t.name,`<img class="preview-image" src="${coverFor(t)}" alt="${esc(t.name)}默认入口预览"><p class="muted">默认入口：${esc(t.entry||t.path||'/')}</p><div class="dialog-actions">${btn('用此模板生成','use-template','primary',t.id)}</div>`);break;
@@ -597,6 +613,6 @@ document.addEventListener('keydown',e=>{
  const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowDown'?1:-1)+tabs.length)%tabs.length;const nextId=tabs[next].id;tabs[next].click();document.getElementById(nextId)?.scrollIntoView({block:'nearest',inline:'nearest'});
 });
 window.addEventListener('hashchange',()=>{query='';mine=false;status='全部';limit=6;render()});window.addEventListener('resize',closePopover);
-new ResizeObserver(()=>requestAnimationFrame(()=>{fitInlineProjectPanels();fitFolderOutlines()})).observe(main);
+new ResizeObserver(()=>requestAnimationFrame(fitInlineProjectPanels)).observe(main);
 render();
 })();

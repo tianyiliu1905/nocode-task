@@ -4,9 +4,13 @@
 
 这是当前原型的提取版，已完成第一轮可读性与键盘细节打磨。规范分为：**已接入**（现有页面共享）、**已记录**（为后续复用准备）、**待改进**（审查发现，尚未改变产品行为）。
 
-## 正文字重（2026-11-25）
+## Font weights (2026-12-10)
 
-正文、描述、辅助信息及表单常规文字统一使用 `--font-weight-body: 400`，产品和组件展示页共用。标题及名称、按钮、选中态的 500 / 600 强调层级保留。
+Body copy, descriptions, supporting information, regular form text, and card captions share `--font-weight-body: 400` across the product and component catalog. Headings, selected controls, and other emphasized text use 500. These are the two supported UI font weights.
+
+## Action buttons (2026-12-10)
+
+Primary and secondary actions use flat fills and capsule corners through `--radius-button`. Primary actions use the dark action color and secondary actions use a white surface with a neutral outline. Hover and pressed states change the fill. Buttons have no gradient, highlight, shadow, or vertical movement. Compact actions follow the same shape.
 
 ## 当前字号与色彩（2026-11-25）
 
@@ -30,12 +34,12 @@
 | 表面 | #FFFFFF / #FAFAFA / #F5F5F5 | 内容、弱表面、输入填充 |
 | 结构边框 | #E3E3E3 / #EDEDED | 常规描边 / 弱分隔线 |
 | 树状层级线 | #E4E8E4 | 装饰性的项目—模版关系 |
-| 品牌 | #36D2BE | 品牌装饰，不能替代错误或成功状态 |
+| 品牌 | #3DFCC1 | 品牌装饰，不能替代错误或成功状态 |
 | 焦点 | #13806E | 键盘与表单焦点 |
 | 信息 | #315BB5 / #EAF1FF | 信息文字 / 浅底 |
 | 成功 | #267046 / #EEF5EF | 完成状态文字 / 浅底 |
 | 危险 | #B62E42 | 错误与删除 |
-| 主按钮文字 | #FFFFFF | 深色按钮上的文字，保留已确认的立体按钮皮肤 |
+| 主按钮文字 | #FFFFFF | White text on flat dark capsule buttons |
 
 静态统计：界面字号从 13 档收敛为 4 档；规范化后不重复的硬编码十六进制色值从 169 个减至 126 个。后者仍包含投影透明度、按钮高光与渐变色阶，不能理解为 126 种业务语义颜色。相同灰度可因“文字 / 描边 / 表面”而引用不同语义变量。
 
@@ -86,7 +90,8 @@
 | `--color-text-subtle` | `#626863` | 次级说明，优先保证可读性 |
 | `--color-placeholder` | `#626863` | 占位文字 |
 | `--color-border` | `#11192526` | 轻描边 |
-| `--color-brand` | `#36D2BE` | 品牌强调 |
+| `--color-brand` | `#3DFCC1` | 品牌强调 |
+| `--color-brand-dark` | Brand HSL lightness reduced by 22 percentage points | Folder base |
 | `--color-focus` | `#13806E` | 可见焦点描边 |
 | `--color-danger` | `#B62E42` | 错误与危险操作 |
 | `--color-info-surface` / `--color-info-text` | `#EAF1FF` / `#315BB5` | 信息提示 |
@@ -99,8 +104,8 @@
 
 | 层级 | 字号 / 行高 | 字重 |
 | --- | --- | --- |
-| 页面标题 | 24 / 约32 | 600 |
-| 弹窗标题 | 18 / 约24 | 600 |
+| 页面标题 | 24 / 约32 | 500 |
+| 弹窗标题 | 18 / 约24 | 500 |
 | 分区标题 | 16 / 24 | 400 |
 | 正文、控件 | 14 / 20–24 | 400–500 |
 | 元信息 | 12 / 20 | 400 |

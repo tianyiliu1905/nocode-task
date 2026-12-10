@@ -27,7 +27,8 @@
   --color-preview-background: #f4f4f4;
   --color-action: var(--color-ink);
   --color-action-hover: #363c37;
-  --color-brand: #36d2be;
+  --color-brand: #3dfcc1;
+  --color-brand-dark: hsl(from var(--color-brand) h s calc(l - 22));
   --color-focus: #13806e;
   --color-danger: #b62e42;
   --color-info-surface: #eaf1ff;
@@ -55,32 +56,24 @@
   --space-page: 40px;
   --radius-tag: 4px;
   --radius-field: 6px;
-  --radius-search: 16px;
+  --radius-search: var(--radius-pill);
   --radius-control: 8px;
   --radius-card: 16px;
   --radius-item-preview: 20px;
   --radius-dialog: 20px;
   --radius-composer: 24px;
   --radius-main-panel: 28px;
-  --home-content-width: 660px;
+  --home-content-width: 680px;
   --radius-pill: 999px;
   --control-height: 40px;
   --control-small-height: 32px;
   --icon-button-size: 40px;
   --icon-size: 18px;
-  --sidebar-width: 180px;
+  --sidebar-width: 192px;
   --sidebar-compact-width: 64px;
   --toolbar-height: 42px;
-  --window-max-width: 1280px;
-  --radius-button: 11px;
-  --button-primary-top: #303030;
-  --button-primary-bottom: #191919;
-  --button-primary-edge: #111111;
-  --button-secondary-top: #ffffff;
-  --button-secondary-bottom: #f1f1f1;
-  --button-secondary-edge: #d6d6d6;
-  --shadow-primary: 0 1px 2px #00000012, 0 3px 6px #00000009;
-  --shadow-secondary: inset 0 0 0 1px #ffffffdf, inset 0 -2px 1px #00000005, 0 1px 1px #00000008, 0 2px 4px #00000005;
+  --window-max-width: 1120px;
+  --radius-button: var(--radius-pill);
   --shadow-dialog: 0 16px 52px #11192516, inset 0 1px 6px #fff;
   --shadow-popover: 0 8px 28px #11192514;
   --shadow-window: 0 28px 65px #00000025, 0 4px 14px #00000012;
@@ -99,3 +92,6 @@
   --z-popover: 30;
   --z-dialog: 40;
 }
+
+/* Shared emphasis also covers browser-default heading and bold text styles. */
+:where(h1,h2,h3,h4,h5,h6,strong,b,th){font-weight:500}
